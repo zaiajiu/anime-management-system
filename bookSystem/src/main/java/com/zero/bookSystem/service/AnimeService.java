@@ -13,6 +13,7 @@ import com.zero.bookSystem.utils.RedisUtils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 
 @Service
@@ -28,11 +29,13 @@ public class AnimeService {
         listAllRedis = redisUtils.get(key,new TypeReference<List<Animes>>(){});
         if(listAllRedis==null){
             listAllRedis = AnimeDao.findAnimeAll(userId,offset,size,sortField,sortOrder);
-            redisUtils.set(key,listAllRedis);
+            redisUtils.set(key,listAllRedis,300+ ThreadLocalRandom.current().nextInt(60));
             System.out.println("数据库查询，数量："+listAllRedis.size());
             return listAllRedis;
         }
         System.out.println("缓存查询，数量："+listAllRedis.size());
+        Long time = redisUtils.getExpire(key);
+        System.out.println("animelist存活时间："+time);
         return listAllRedis;
     }
 
@@ -47,19 +50,18 @@ public class AnimeService {
     }
 
     /** ★ 按 id 查单条 */
-    public List<Animes> getById(Integer id, Integer userId) {
+    public Animes getById(Integer id, Integer userId) {
     String key = "id_"+id+":userId_"+userId;
-     List<Animes> listAllRedis = redisUtils.get(key, new TypeReference<List<Animes>>() {});
-    if(listAllRedis==null){
-        Animes anime = new Animes();
+     Animes anime = redisUtils.get(key, new TypeReference<Animes>() {});
+    if(anime==null){
         anime = AnimeDao.findAnimesId(id,userId);
-        redisUtils.set(key,anime);
-        List<Animes> animeListAllRedis = new ArrayList<>();
-        animeListAllRedis.add(anime);
-        return animeListAllRedis;
+        redisUtils.set(key,anime,1800+ ThreadLocalRandom.current().nextInt(60));
+        return anime;
     }
-        System.out.println("缓存查询，数量："+listAllRedis.size());
-        return listAllRedis;
+        System.out.println("缓存查询："+anime);
+        long time = redisUtils.getExpire(key);
+        System.out.println("anime存活时间："+time);
+        return anime;
     }
     //
     public List<Animes> getByIds(java.util.List<Integer> ids,Integer userId) {

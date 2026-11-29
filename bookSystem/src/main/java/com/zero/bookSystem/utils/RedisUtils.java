@@ -27,6 +27,12 @@ public class RedisUtils {
         }
         return false;
     }
+    public long getExpire(String key){
+        if (key==null){
+            return 0;
+        }
+        return redisTemplate.getExpire(key);
+    }
     public <T> T get(String key, TypeReference<T> ref)  {
         if (key == null) {
             return null;
