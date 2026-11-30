@@ -43,18 +43,6 @@ public class LocalFileStorageServiceImpl implements FileStorageService {
     }
     @Override
     public void deleteFile(String filePath) throws IOException {
-//        try {
-//            if (imagePath == null || !imagePath.startsWith("/uploads/")) return;
-//
-//            String filename = imagePath.substring("/uploads/".length());
-//            Path target = Paths.get(uploadDir).toAbsolutePath().normalize().resolve(filename);
-//
-//            Files.deleteIfExists(target);
-//        } catch (IOException e) {
-//            // 删文件失败不影响主流程
-//            System.err.println("删除图片失败：" + e.getMessage());
-//        }
-//    }
         System.out.println("删除磁盘："+filePath);
         if (filePath == null || !filePath.startsWith("/uploads/")) {
             return;
@@ -64,6 +52,7 @@ public class LocalFileStorageServiceImpl implements FileStorageService {
             Path target = Paths.get(uploadDir).toAbsolutePath().normalize().resolve(relativePath);
             Files.deleteIfExists(target);
             System.out.println("本地文件删除成功："+target);
+
         } catch (IOException e) {
             System.out.println("本地文件删除失败："+filePath + e);
         }

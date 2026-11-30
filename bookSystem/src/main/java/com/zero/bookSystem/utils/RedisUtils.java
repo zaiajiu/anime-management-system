@@ -38,6 +38,7 @@ public class RedisUtils {
             return null;
         }
         Object v = redisTemplate.opsForValue().get(key);
+        if (v == null || "NULL".equals(v)) return null;
         return objectMapper.convertValue(v, ref);
     }
     public boolean set(String key,Object value){

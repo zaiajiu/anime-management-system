@@ -173,6 +173,7 @@ import org.slf4j.LoggerFactory;
             }catch (SQLException e) {
                 System.out.println("查询失败！" + e.getMessage());
                 e.printStackTrace();
+                return null;
             }
 //            logger.info("按名字获取动漫："+AnimesList);
             return AnimesList;

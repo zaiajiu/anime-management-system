@@ -216,9 +216,9 @@ public class AnimeController {
         if (ids == null || ids.isEmpty()) {
             return Result.fail("没有选择要删除的动漫");
         }
-        String err = animeService.deleteBatch(ids, userId);
-        if (err != null) return Result.fail(err);
-
+        List<String> imagePath = animeService.deleteBatch(ids, userId);
+        if (imagePath == null) return Result.fail("动漫删除失败");
+        animeService.deleteDisk(imagePath);
         return Result.ok();
     }
 
