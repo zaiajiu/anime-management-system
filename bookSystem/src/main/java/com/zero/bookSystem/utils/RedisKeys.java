@@ -7,6 +7,7 @@ public class RedisKeys {
     public static final String DETAIL = "anime:detail";
     public static final String LIST = "anime:list";
     public static final String BYNAME = "anime:byName";
+    public static final String LIST_PUBLIC = "anime:listPublic";
     public String getTowIdKey(int id, int userId) {
         return DETAIL + ":" + "id_"+id+":userId_"+userId;
     }
@@ -15,5 +16,8 @@ public class RedisKeys {
     }
     public String getByNameKey(String animeName, Integer userId,Integer offset,Integer size,String sortField,String sortOrder) {
         return BYNAME + ":"+"animeName_"+animeName+"userId_"+userId+":offset_"+offset+":size_"+size+":sortField_"+sortField+":sortOrder_"+sortOrder;
+    }
+    public String getListPublicKey(Integer offset,Integer size,String sortField,String sortOrder) {
+        return LIST_PUBLIC + ":" + "offset_"+offset+":size_"+size+":sortField_"+sortField+":sortOrder_"+sortOrder;
     }
 }

@@ -1,0 +1,28 @@
+package com.zero.bookSystem.controller;
+
+import com.zero.bookSystem.common.Result;
+import com.zero.bookSystem.entity.Animes;
+import com.zero.bookSystem.service.PublicAnimeService;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/anime")
+@CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
+public class PublicAnimeController {
+    @Autowired
+    private PublicAnimeService publicAnimeService;
+    @GetMapping("/publicList")
+    public Result<List<Animes>> PublicList(HttpServletRequest request,
+                                     @RequestParam(defaultValue = "1") int page,
+                                     @RequestParam(defaultValue = "9") int size,
+                                     @RequestParam(defaultValue = "id") String sortField,
+                                     @RequestParam(defaultValue = "DESC") String sortOrder) {
+        int offset=(page-1)*size;
+        List<Animes> data = publicAnimeService.findPublicAnimeAll(offset,size,sortField,sortOrder);
+        return Result.ok(data);
+    }
+}

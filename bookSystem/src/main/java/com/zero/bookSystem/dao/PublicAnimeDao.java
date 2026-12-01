@@ -1,0 +1,53 @@
+package com.zero.bookSystem.dao;
+
+import com.zero.bookSystem.config.DBCconfig;
+import com.zero.bookSystem.entity.Animes;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PublicAnimeDao {
+    public  static List<Animes> findPublicAnimeAll(int offset, int size, String sortField, String sortOrder){
+        String dbColumn = "id";
+        if ("name".equalsIgnoreCase(sortField)) {
+            dbColumn = "pinyin_name";
+        }
+        if ("createTime".equalsIgnoreCase(sortOrder)) {
+            dbColumn = "create_time";
+        }
+        if ("updateTime".equalsIgnoreCase(sortField)) {
+            dbColumn = "update_time";
+        }
+        String order = "DESC";
+        if ("ASC".equalsIgnoreCase(sortOrder)) {
+            order = "ASC";
+        }
+        List<Animes> AnimesListAll=new ArrayList<Animes>();
+        String sql="SELECT * FROM anime_public ORDER BY "+dbColumn+" "+order+" LIMIT ?, ?";
+        try(Connection conn = DBCconfig.getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql);) {
+            pstmt.setInt(1, offset);
+            pstmt.setInt(2, size);
+            try(ResultSet rs=pstmt.executeQuery()) {
+                while (rs.next()) {
+                    Animes z = new Animes();
+                    z.setId(rs.getInt("id"));
+                    z.setImagePath(rs.getString("image_path"));
+                    z.setAnimeName(rs.getString("anime_name"));
+                    z.setUserId(rs.getInt("user_id"));
+                    z.setAnimeIntroduction(rs.getString("anime_introduction"));
+                    z.setAnimeComment(rs.getString("anime_comment"));
+                    z.setCreateTime(rs.getString("create_time"));
+                    z.setUpdateTime(rs.getString("update_time"));
+                    AnimesListAll.add(z);
+                }
+            }
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+        return AnimesListAll;
+    }
+}

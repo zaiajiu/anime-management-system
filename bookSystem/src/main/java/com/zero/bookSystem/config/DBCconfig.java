@@ -14,7 +14,7 @@ public class DBCconfig {
     // 数据库地址：book_system 是库名
     // useSSL=false 关闭 SSL；serverTimezone 指定时区；characterEncoding 指定编码
     private static final String URL =
-            "jdbc:mysql://localhost:3306/anime_stystem" +
+            "jdbc:mysql://localhost:3306/anime_system" +
                     "?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8";
 
     // 数据库用户名
