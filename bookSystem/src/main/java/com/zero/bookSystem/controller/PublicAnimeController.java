@@ -25,4 +25,15 @@ public class PublicAnimeController {
         List<Animes> data = publicAnimeService.findPublicAnimeAll(offset,size,sortField,sortOrder);
         return Result.ok(data);
     }
+    @GetMapping("/publicListByName")
+    public Result<List<Animes>> PublicListByName(HttpServletRequest request,
+                                                 String animeName,
+                                                 @RequestParam(defaultValue = "1") int page,
+                                                 @RequestParam(defaultValue = "9") int size,
+                                                 @RequestParam(defaultValue = "id") String sortField,
+                                                 @RequestParam(defaultValue = "DESC") String sortOrder){
+        int offset=(page-1)*size;
+        List<Animes> data =publicAnimeService.findPublicAnimeByName(animeName,offset,size,sortField,sortOrder);
+        return Result.ok(data);
+    }
 }

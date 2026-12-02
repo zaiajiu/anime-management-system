@@ -33,4 +33,19 @@ public class PublicAnimeService {
         System.out.println("animelist存活时间："+time);
         return listAllRedis;
     }
+    public List<Animes> findPublicAnimeByName(String animeName,int offset,int size,String sortField,String sortOrder){
+        String key = redisKeys.getListByNamePublicKey(animeName,offset,size,sortField,sortOrder);
+        List<Animes> listByNameRedis = new ArrayList<>();
+        listByNameRedis = redisUtils.get(key,new TypeReference<List<Animes>>(){});
+        if(listByNameRedis==null){
+            listByNameRedis = PublicAnimeDao.findPublicAnimeByName(animeName,offset,size,sortField,sortOrder);
+            redisUtils.set(key,listByNameRedis,60+ ThreadLocalRandom.current().nextInt(30));
+            System.out.println("数据库查询，数量："+listByNameRedis.size());
+            return listByNameRedis;
+        }
+        System.out.println("缓存查询，数量："+listByNameRedis.size());
+        Long time = redisUtils.getExpire(key);
+        System.out.println("animelist存活时间："+time);
+        return listByNameRedis;
+    }
 }
