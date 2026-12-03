@@ -48,4 +48,15 @@ public class PublicAnimeService {
         System.out.println("animelist存活时间："+time);
         return listByNameRedis;
     }
+    public Animes findAnimeById(int animeId){
+        String key =redisKeys.getIdKey(animeId);
+        Animes anime=new Animes();
+        anime = redisUtils.get(key,new TypeReference<Animes>() {});
+        if(anime==null){
+            anime = PublicAnimeDao.findAnimesById(animeId);
+            redisUtils.set(key,anime,60+ ThreadLocalRandom.current().nextInt(30));
+            return  anime;
+        }
+        return  anime;
+    }
 }

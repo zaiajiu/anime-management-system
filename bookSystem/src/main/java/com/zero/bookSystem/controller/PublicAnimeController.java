@@ -10,12 +10,12 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/anime")
+@RequestMapping("/api/animePublic")
 @CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
 public class PublicAnimeController {
     @Autowired
     private PublicAnimeService publicAnimeService;
-    @GetMapping("/publicList")
+    @GetMapping("/list")
     public Result<List<Animes>> PublicList(HttpServletRequest request,
                                      @RequestParam(defaultValue = "1") int page,
                                      @RequestParam(defaultValue = "9") int size,
@@ -25,7 +25,7 @@ public class PublicAnimeController {
         List<Animes> data = publicAnimeService.findPublicAnimeAll(offset,size,sortField,sortOrder);
         return Result.ok(data);
     }
-    @GetMapping("/publicListByName")
+    @GetMapping("/ByName")
     public Result<List<Animes>> PublicListByName(HttpServletRequest request,
                                                  String animeName,
                                                  @RequestParam(defaultValue = "1") int page,
@@ -35,5 +35,13 @@ public class PublicAnimeController {
         int offset=(page-1)*size;
         List<Animes> data =publicAnimeService.findPublicAnimeByName(animeName,offset,size,sortField,sortOrder);
         return Result.ok(data);
+    }
+    @GetMapping("/{id:[0-9]+}")
+    public Result<Animes> findAnimeById(@PathVariable Integer id) {
+        Animes anime = publicAnimeService.findAnimeById(id);
+        if (anime == null) {
+            return Result.fail("动漫不存在");
+        }
+        return Result.ok(anime);
     }
 }

@@ -9,9 +9,11 @@ public class RedisKeys {
     public static final String BYNAME = "anime:byName";
     public static final String LIST_PUBLIC = "anime:listPublic";
     public static final String LIST_PUBLIC_BY_NAME = "anime:listPublicByName";
+    public static final String PUBLIC_BY_ID = "anime:PublicById";
     public String getTowIdKey(int id, int userId) {
         return DETAIL + ":" + "id_"+id+":userId_"+userId;
     }
+    public String getIdKey(int id) {return PUBLIC_BY_ID + ":" + "id_"+id;}
     public String getListKey(Integer userId,int offset,int size,String sortField,String sortOrder) {
         return LIST + ":" + "userId_"+userId+":offset_"+offset+":size_"+size+":sortField_"+sortField+":sortOrder_"+sortOrder;
     }

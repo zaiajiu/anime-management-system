@@ -6,6 +6,7 @@ import com.zero.bookSystem.entity.Animes;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -90,5 +91,36 @@ public class PublicAnimeDao {
             e.printStackTrace();
         }
         return AnimesListByName;
+    }
+    public static Animes findAnimesById(Integer id)
+    {
+        Animes animes=new Animes();
+
+        String sql = "SELECT * FROM anime WHERE id LIKE ?";
+        try(Connection conn = DBCconfig.getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql);)
+        {
+            pstmt.setInt(1, id);
+            try(ResultSet rs=pstmt.executeQuery();)
+            {
+                while(rs.next())
+                {
+                    Animes z=new Animes();
+                    z.setId(rs.getInt("id"));
+                    z.setImagePath(rs.getString("image_path"));
+                    z.setAnimeName(rs.getString("anime_name"));
+                    z.setUserId(rs.getInt("user_id"));
+                    z.setAnimeIntroduction(rs.getString("anime_introduction"));
+                    z.setAnimeComment(rs.getString("anime_comment"));
+                    z.setCreateTime(rs.getString("create_time"));
+                    z.setUpdateTime(rs.getString("update_time"));
+                    animes=z;
+                }
+            }
+        }catch (SQLException e) {
+            System.out.println("查询失败！" + e.getMessage());
+            e.printStackTrace();
+        }
+        return animes;
     }
 }
