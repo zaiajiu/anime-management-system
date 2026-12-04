@@ -80,16 +80,111 @@ public class Animes {
     public void setUserId(Integer userId) {
         this.userId = userId;
     }
+    //数据来源
+    private String source;
+    public String getSource() {
+        return source;
+    }
+    public void setSource(String source) {
+        this.source = source;
+    }
+    //来源id（tenrai）
+    private String external_id;
+    public String getExternal_id() {
+        return external_id;
+    }
+    public void setExternal_id(String external_id) {
+        this.external_id = external_id;
+    }
+    //动漫类型
+    private String anime_type;
+    public String getAnime_type() {
+        return anime_type;
+    }
+    public void setAnime_type(String anime_type) {
+        this.anime_type = anime_type;
+    }
+    //总集数
+    private int episodes;
+    public int getEpisodes() {
+        return episodes;
+    }
+    public void setEpisodes(int episodes) {
+        this.episodes = episodes;
+    }
+    //
+    private String aired_date;
+    public String getAired_date() {
+        return aired_date;
+    }
+    public void setAired_date(String aired_date) {
+        this.aired_date = aired_date;
+    }
+    //制作公司
+    private String studios;
+    public String getStudios() {
+        return studios;
+    }
+    public void setStudios(String studios) {
+        this.studios = studios;
+    }
+    //标签
+    private String tags;
+    public String getTags() {
+        return tags;
+    }
+    public void setTags(String tags) {
+        this.tags = tags;
+    }
+    //数据收集者
+    private String created_by;
+    public String getCreated_by() {
+        return created_by;
+    }
+    public void setCreated_by(String created_by) {
+        this.created_by = created_by;
+    }
+    //年龄分级
+    private String rating;
+    public String getRating() {
+        return rating;
+    }
+    public void setRating(String rating) {
+        this.rating = rating;
+    }
+    private BigDecimal price;
+    public BigDecimal getPrice() {
+        return price;
+    }
+    //原作来源
+    private String anime_source;
+    public String getAnime_source() {
+        return anime_source;
+    }
+    public void setAnime_source(String anime_source) {
+        this.anime_source = anime_source;
+    }
 
 //有参构造
     public void Animes(){}
-    public void Animes(Integer id,String imagePath, String animeName, String animeIntroduction, String animeComment,Integer userId) {
+    public void Animes(Integer id,String imagePath, String animeName, String animeIntroduction, String animeComment,Integer userId,
+                       String source,String external_id,String anime_type,int episodes,String aired_date,String studios,String tags,String created_by,String rating,String anime_source) {
         this.id = id;
         this.imagePath = imagePath;
         this.animeName = animeName;
         this.animeIntroduction = animeIntroduction;
         this.animeComment = animeComment;
         this.userId = userId;
+        this.source = source;
+        this.external_id = external_id;
+        this.anime_type = anime_type;
+        this.episodes = episodes;
+        this.aired_date = aired_date;
+        this.studios = studios;
+        this.tags = tags;
+        this.created_by = created_by;
+        this.rating = rating;
+        this.anime_source = anime_source;
     }
     //注解，用于控制台输出可供观看的内容
     @Override
@@ -104,6 +199,16 @@ public class Animes {
                 +"/userId="+userId
                 +"/create_time="+createTime
                 +"/update_time="+updateTime
-                +"}";
+                +"/source"+source
+                +"/external_id="+external_id
+                +"/anime_type="+anime_type
+                +"/episodes="+episodes
+                +"/aired_date="+aired_date
+                +"/studios="+studios
+                +"/tags="+tags
+                + "/created_by="+created_by
+                +"/rating="+rating
+                +"/anime_source="+anime_source
+        +"}";
     }
 }

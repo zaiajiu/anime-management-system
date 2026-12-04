@@ -119,6 +119,15 @@ import org.slf4j.LoggerFactory;
                         z.setAnimeComment(rs.getString("anime_comment"));
                         z.setCreateTime(rs.getString("create_time"));
                         z.setUpdateTime(rs.getString("update_time"));
+                        z.setSource(rs.getString("source"));
+                        z.setExternal_id(rs.getString("external_id"));
+                        z.setAnime_type(rs.getString("anime_type"));
+                        z.setEpisodes(rs.getInt("episodes"));
+                        z.setAired_date(rs.getString("aired_date"));
+                        z.setStudios(rs.getString("studios"));
+                        z.setTags(rs.getString("tags"));
+                        z.setRating(rs.getString("rating"));
+                        z.setAnime_source(rs.getString("anime_source"));
                         AnimesListAll.add(z);
                     }
                 }
@@ -167,6 +176,15 @@ import org.slf4j.LoggerFactory;
                         z.setAnimeComment(rs.getString("anime_comment"));
                         z.setCreateTime(rs.getString("create_time"));
                         z.setUpdateTime(rs.getString("update_time"));
+                        z.setSource(rs.getString("source"));
+                        z.setExternal_id(rs.getString("external_id"));
+                        z.setAnime_type(rs.getString("anime_type"));
+                        z.setEpisodes(rs.getInt("episodes"));
+                        z.setAired_date(rs.getString("aired_date"));
+                        z.setStudios(rs.getString("studios"));
+                        z.setTags(rs.getString("tags"));
+                        z.setRating(rs.getString("rating"));
+                        z.setAnime_source(rs.getString("anime_source"));
                         AnimesList.add(z);
                     }
                 }
@@ -203,6 +221,15 @@ import org.slf4j.LoggerFactory;
                     z.setAnimeComment(rs.getString("anime_comment"));
                     z.setCreateTime(rs.getString("create_time"));
                     z.setUpdateTime(rs.getString("update_time"));
+                    z.setSource(rs.getString("source"));
+                    z.setExternal_id(rs.getString("external_id"));
+                    z.setAnime_type(rs.getString("anime_type"));
+                    z.setEpisodes(rs.getInt("episodes"));
+                    z.setAired_date(rs.getString("aired_date"));
+                    z.setStudios(rs.getString("studios"));
+                    z.setTags(rs.getString("tags"));
+                    z.setRating(rs.getString("rating"));
+                    z.setAnime_source(rs.getString("anime_source"));
                     animes=z;
                 }
             }
@@ -253,6 +280,15 @@ import org.slf4j.LoggerFactory;
                     z.setAnimeComment(rs.getString("anime_comment"));
                     z.setCreateTime(rs.getString("create_time"));
                     z.setUpdateTime(rs.getString("update_time"));
+                    z.setSource(rs.getString("source"));
+                    z.setExternal_id(rs.getString("external_id"));
+                    z.setAnime_type(rs.getString("anime_type"));
+                    z.setEpisodes(rs.getInt("episodes"));
+                    z.setAired_date(rs.getString("aired_date"));
+                    z.setStudios(rs.getString("studios"));
+                    z.setTags(rs.getString("tags"));
+                    z.setRating(rs.getString("rating"));
+                    z.setAnime_source(rs.getString("anime_source"));
                     AnimesListByIds.add(z);
                 }
             }
