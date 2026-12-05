@@ -43,6 +43,20 @@ public class PublicAnimeDao {
                     z.setAnimeComment(rs.getString("anime_comment"));
                     z.setCreateTime(rs.getString("create_time"));
                     z.setUpdateTime(rs.getString("update_time"));
+                    z.setDataSource(rs.getString("data_source"));
+                    z.setExternalId(rs.getString("external_id"));
+                    z.setAnimeType(rs.getString("anime_type"));
+                    z.setEpisodes(rs.getInt("episodes"));
+                    z.setAiredDate(rs.getString("aired_date"));
+                    z.setStudios(rs.getString("studios"));
+                    z.setTags(rs.getString("tags"));
+                    z.setRating(rs.getString("rating"));
+                    z.setNameOriginal(rs.getString("name_original"));
+                    z.setOriginalSource(rs.getString("original_source"));
+                    z.setScore(rs.getBigDecimal("score"));
+                    z.setRatingCount(rs.getInt("rating_count"));
+                    z.setStatus(rs.getString("status"));
+                    z.setCreatedBy(rs.getString("created_by"));
                     AnimesListAll.add(z);
                 }
             }
@@ -84,15 +98,20 @@ public class PublicAnimeDao {
                     z.setAnimeComment(rs.getString("anime_comment"));
                     z.setCreateTime(rs.getString("create_time"));
                     z.setUpdateTime(rs.getString("update_time"));
-                    z.setSource(rs.getString("source"));
-                    z.setExternal_id(rs.getString("external_id"));
-                    z.setAnime_type(rs.getString("anime_type"));
+                    z.setDataSource(rs.getString("data_source"));
+                    z.setExternalId(rs.getString("external_id"));
+                    z.setAnimeType(rs.getString("anime_type"));
                     z.setEpisodes(rs.getInt("episodes"));
-                    z.setAired_date(rs.getString("aired_date"));
+                    z.setAiredDate(rs.getString("aired_date"));
                     z.setStudios(rs.getString("studios"));
                     z.setTags(rs.getString("tags"));
                     z.setRating(rs.getString("rating"));
-                    z.setAnime_source(rs.getString("anime_source"));
+                    z.setNameOriginal(rs.getString("name_original"));
+                    z.setOriginalSource(rs.getString("original_source"));
+                    z.setScore(rs.getBigDecimal("score"));
+                    z.setRatingCount(rs.getInt("rating_count"));
+                    z.setStatus(rs.getString("status"));
+                    z.setCreatedBy(rs.getString("created_by"));
                     AnimesListByName.add(z);
                 }
             }
@@ -123,15 +142,20 @@ public class PublicAnimeDao {
                     z.setAnimeComment(rs.getString("anime_comment"));
                     z.setCreateTime(rs.getString("create_time"));
                     z.setUpdateTime(rs.getString("update_time"));
-                    z.setSource(rs.getString("source"));
-                    z.setExternal_id(rs.getString("external_id"));
-                    z.setAnime_type(rs.getString("anime_type"));
+                    z.setDataSource(rs.getString("data_source"));
+                    z.setExternalId(rs.getString("external_id"));
+                    z.setAnimeType(rs.getString("anime_type"));
                     z.setEpisodes(rs.getInt("episodes"));
-                    z.setAired_date(rs.getString("aired_date"));
+                    z.setAiredDate(rs.getString("aired_date"));
                     z.setStudios(rs.getString("studios"));
                     z.setTags(rs.getString("tags"));
                     z.setRating(rs.getString("rating"));
-                    z.setAnime_source(rs.getString("anime_source"));
+                    z.setNameOriginal(rs.getString("name_original"));
+                    z.setOriginalSource(rs.getString("original_source"));
+                    z.setScore(rs.getBigDecimal("score"));
+                    z.setRatingCount(rs.getInt("rating_count"));
+                    z.setStatus(rs.getString("status"));
+                    z.setCreatedBy(rs.getString("created_by"));
                     animes=z;
                 }
             }

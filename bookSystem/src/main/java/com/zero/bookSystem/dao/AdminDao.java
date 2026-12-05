@@ -39,15 +39,30 @@ public class AdminDao {
             pstmt.setInt(2, size);
             try(ResultSet rs = pstmt.executeQuery()){
                 while(rs.next()){
-                    Animes anime = new Animes();
-                    anime.setId(rs.getInt("id"));
-                    anime.setAnimeName(rs.getString("anime_name"));
-                    anime.setAnimeIntroduction(rs.getString("anime_introduction"));
-                    anime.setAnimeComment(rs.getString("anime_comment"));
-                    anime.setImagePath(rs.getString("image_path"));
-                    anime.setCreateTime(rs.getString("create_time"));
-                    anime.setUpdateTime(rs.getString("update_time"));
-                    animes.add(anime);
+                    Animes z = new Animes();
+                    z.setId(rs.getInt("id"));
+                    z.setImagePath(rs.getString("image_path"));
+                    z.setAnimeName(rs.getString("anime_name"));
+                    z.setUserId(rs.getInt("user_id"));
+                    z.setAnimeIntroduction(rs.getString("anime_introduction"));
+                    z.setAnimeComment(rs.getString("anime_comment"));
+                    z.setCreateTime(rs.getString("create_time"));
+                    z.setUpdateTime(rs.getString("update_time"));
+                    z.setDataSource(rs.getString("data_source"));
+                    z.setExternalId(rs.getString("external_id"));
+                    z.setAnimeType(rs.getString("anime_type"));
+                    z.setEpisodes(rs.getInt("episodes"));
+                    z.setAiredDate(rs.getString("aired_date"));
+                    z.setStudios(rs.getString("studios"));
+                    z.setTags(rs.getString("tags"));
+                    z.setRating(rs.getString("rating"));
+                    z.setNameOriginal(rs.getString("name_original"));
+                    z.setOriginalSource(rs.getString("original_source"));
+                    z.setScore(rs.getBigDecimal("score"));
+                    z.setRatingCount(rs.getInt("rating_count"));
+                    z.setStatus(rs.getString("status"));
+                    z.setCreatedBy(rs.getString("created_by"));
+                    animes.add(z);
                 }
             }
 
@@ -148,6 +163,20 @@ public class AdminDao {
                     z.setAnimeComment(rs.getString("anime_comment"));
                     z.setCreateTime(rs.getString("create_time"));
                     z.setUpdateTime(rs.getString("update_time"));
+                    z.setDataSource(rs.getString("data_source"));
+                    z.setExternalId(rs.getString("external_id"));
+                    z.setAnimeType(rs.getString("anime_type"));
+                    z.setEpisodes(rs.getInt("episodes"));
+                    z.setAiredDate(rs.getString("aired_date"));
+                    z.setStudios(rs.getString("studios"));
+                    z.setTags(rs.getString("tags"));
+                    z.setRating(rs.getString("rating"));
+                    z.setNameOriginal(rs.getString("name_original"));
+                    z.setOriginalSource(rs.getString("original_source"));
+                    z.setScore(rs.getBigDecimal("score"));
+                    z.setRatingCount(rs.getInt("rating_count"));
+                    z.setStatus(rs.getString("status"));
+                    z.setCreatedBy(rs.getString("created_by"));
                     AnimesListByIds.add(z);
                 }
             }

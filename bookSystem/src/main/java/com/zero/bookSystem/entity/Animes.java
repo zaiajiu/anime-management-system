@@ -81,28 +81,28 @@ public class Animes {
         this.userId = userId;
     }
     //数据来源
-    private String source;
-    public String getSource() {
-        return source;
+    private String dataSource;
+    public String getDataSource() {
+        return dataSource;
     }
-    public void setSource(String source) {
-        this.source = source;
+    public void setDataSource(String dataSource) {
+        this.dataSource = dataSource;
     }
     //来源id（tenrai）
-    private String external_id;
-    public String getExternal_id() {
-        return external_id;
+    private String externalId;
+    public String getExternalId() {
+        return externalId;
     }
-    public void setExternal_id(String external_id) {
-        this.external_id = external_id;
+    public void setExternalId(String externalId) {
+        this.externalId = externalId;
     }
     //动漫类型
-    private String anime_type;
-    public String getAnime_type() {
-        return anime_type;
+    private String animeType;
+    public String getAnimeType() {
+        return animeType;
     }
-    public void setAnime_type(String anime_type) {
-        this.anime_type = anime_type;
+    public void setAnimeType(String animeType) {
+        this.animeType = animeType;
     }
     //总集数
     private int episodes;
@@ -112,13 +112,13 @@ public class Animes {
     public void setEpisodes(int episodes) {
         this.episodes = episodes;
     }
-    //
-    private String aired_date;
-    public String getAired_date() {
-        return aired_date;
+    //最早播放时间
+    private String airedDate;
+    public String getAiredDate() {
+        return airedDate;
     }
-    public void setAired_date(String aired_date) {
-        this.aired_date = aired_date;
+    public void setAiredDate(String airedDate) {
+        this.airedDate = airedDate;
     }
     //制作公司
     private String studios;
@@ -137,12 +137,12 @@ public class Animes {
         this.tags = tags;
     }
     //数据收集者
-    private String created_by;
-    public String getCreated_by() {
-        return created_by;
+    private String createdBy;
+    public String getCreatedBy() {
+        return createdBy;
     }
-    public void setCreated_by(String created_by) {
-        this.created_by = created_by;
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
     }
     //年龄分级
     private String rating;
@@ -152,39 +152,75 @@ public class Animes {
     public void setRating(String rating) {
         this.rating = rating;
     }
-    private BigDecimal price;
-    public BigDecimal getPrice() {
-        return price;
-    }
     //原作来源
-    private String anime_source;
-    public String getAnime_source() {
-        return anime_source;
+    private String  originalSource;
+    public String getOriginalSource() {
+        return originalSource;
     }
-    public void setAnime_source(String anime_source) {
-        this.anime_source = anime_source;
+    public void setOriginalSource(String originalSource) {
+        this.originalSource = originalSource;
     }
+    //原名
+    private String nameOriginal;
+    public String getName() {
+        return nameOriginal;
+    }
+    public void setNameOriginal(String nameOriginal) {
+        this.nameOriginal = nameOriginal;
+    }
+    //评分
+    private BigDecimal score;
+    public BigDecimal getScore() {
+        return score;
+    }
+    public void setScore(BigDecimal score) {
+        this.score = score;
+    }
+    //评分人数
+    private int ratingCount;
+    public int getRatingCount() {
+        return ratingCount;
+    }
+    public void setRatingCount(int ratingCount) {
+        this.ratingCount = ratingCount;
+    }
+    //连载状态
+    private String status;
+    public String getStatus() {
+        return status;
+    }
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
 
 //有参构造
     public void Animes(){}
     public void Animes(Integer id,String imagePath, String animeName, String animeIntroduction, String animeComment,Integer userId,
-                       String source,String external_id,String anime_type,int episodes,String aired_date,String studios,String tags,String created_by,String rating,String anime_source) {
+                       String dataSource,String externalId,String animeType,int episodes,String airedDate,String studios,String tags,String createdBy,String rating,String originalSource,
+                       String nameOriginal,BigDecimal score,int ratingCount,String status) {
         this.id = id;
         this.imagePath = imagePath;
         this.animeName = animeName;
         this.animeIntroduction = animeIntroduction;
         this.animeComment = animeComment;
         this.userId = userId;
-        this.source = source;
-        this.external_id = external_id;
-        this.anime_type = anime_type;
-        this.episodes = episodes;
-        this.aired_date = aired_date;
-        this.studios = studios;
-        this.tags = tags;
-        this.created_by = created_by;
-        this.rating = rating;
-        this.anime_source = anime_source;
+
+        this.dataSource = dataSource;//数据来源
+        this.externalId = externalId;//来源id
+        this.animeType = animeType;//类型
+        this.episodes = episodes;//总集数
+        this.airedDate = airedDate;//最早播出时间
+        this.studios = studios;//制作公司
+        this.tags = tags;//标签
+        this.createdBy = createdBy;//数据收集人员
+        this.rating = rating;//年龄分级
+        this.originalSource = originalSource;//原作来源
+
+        this.nameOriginal=nameOriginal;//原名
+        this.score = score;//评分
+        this.ratingCount = ratingCount;//评分人数
+        this.status = status;//连载状态
     }
     //注解，用于控制台输出可供观看的内容
     @Override
@@ -199,16 +235,16 @@ public class Animes {
                 +"/userId="+userId
                 +"/create_time="+createTime
                 +"/update_time="+updateTime
-                +"/source"+source
-                +"/external_id="+external_id
-                +"/anime_type="+anime_type
+                +"/dataSource"+dataSource
+                +"/externalId="+externalId
+                +"/animeType="+animeType
                 +"/episodes="+episodes
-                +"/aired_date="+aired_date
+                +"/airedDate="+airedDate
                 +"/studios="+studios
                 +"/tags="+tags
-                + "/created_by="+created_by
+                + "/createdBy="+createdBy
                 +"/rating="+rating
-                +"/anime_source="+anime_source
+                +"/nameOriginal="+nameOriginal
         +"}";
     }
 }
