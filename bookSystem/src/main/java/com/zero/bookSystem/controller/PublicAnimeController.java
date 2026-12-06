@@ -18,7 +18,7 @@ public class PublicAnimeController {
     @GetMapping("/list")
     public Result<List<Animes>> PublicList(HttpServletRequest request,
                                      @RequestParam(defaultValue = "1") int page,
-                                     @RequestParam(defaultValue = "9") int size,
+                                     @RequestParam(defaultValue = "10") int size,
                                      @RequestParam(defaultValue = "id") String sortField,
                                      @RequestParam(defaultValue = "DESC") String sortOrder) {
         int offset=(page-1)*size;
@@ -29,7 +29,7 @@ public class PublicAnimeController {
     public Result<List<Animes>> PublicListByName(HttpServletRequest request,
                                                  String animeName,
                                                  @RequestParam(defaultValue = "1") int page,
-                                                 @RequestParam(defaultValue = "9") int size,
+                                                 @RequestParam(defaultValue = "10") int size,
                                                  @RequestParam(defaultValue = "id") String sortField,
                                                  @RequestParam(defaultValue = "DESC") String sortOrder){
         int offset=(page-1)*size;
@@ -43,5 +43,14 @@ public class PublicAnimeController {
             return Result.fail("动漫不存在");
         }
         return Result.ok(anime);
+    }
+    @GetMapping("/count")
+    public Result<Integer> count(HttpServletRequest request) {
+        return Result.ok(publicAnimeService.count());
+    }
+    @GetMapping("/name/count")
+    public Result<Integer> countByName(@RequestParam String animeName, HttpServletRequest request) {
+        int total = publicAnimeService.countByName(animeName);
+        return Result.ok(total);
     }
 }

@@ -11,6 +11,41 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PublicAnimeDao {
+    //公共动漫列表统计
+    public static int count()
+    {
+        String sql = "SELECT COUNT(*) FROM anime_public";
+        try(Connection conn = DBCconfig.getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql);){
+            try(ResultSet rs=pstmt.executeQuery();) {
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
+            }
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return 0;
+    }
+
+    //名称搜索数量统计
+    public static int countByName(String animeName){
+        String sql = "SELECT COUNT(*) FROM anime_public WHERE anime_name LIKE ?";
+        try(Connection conn = DBCconfig.getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql);){
+            pstmt.setString(1, "%"+animeName+"%");
+            try(ResultSet rs=pstmt.executeQuery();) {
+                if (rs.next()) {
+                    int count = rs.getInt(1);
+                    return count;
+                }
+            }
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return 0;
+    }
+
     public  static List<Animes> findPublicAnimeAll(int offset, int size, String sortField, String sortOrder){
         String dbColumn = "id";
         if ("name".equalsIgnoreCase(sortField)) {

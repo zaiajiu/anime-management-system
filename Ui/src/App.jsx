@@ -19,6 +19,15 @@ export default function App() {
           >
             <Link to = '/'><Home className="mr-2 size-5" /> 首页</Link>
           </Button>
+
+          {/**公共动漫页导航按钮 */}
+          <Button 
+            variant={location.pathname.startsWith('/public') ? 'secondary' : 'ghost'} 
+            className="justify-start w-full text-base" 
+            asChild
+          ><Link to = '/public'><Monitor className='mr-2 size-5'></Monitor>公共动漫</Link>
+          </Button>
+
           {/**动漫页导航按钮 */}
           <Button 
             variant={location.pathname.startsWith('/monitor') ? 'secondary' : 'ghost'} 

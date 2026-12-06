@@ -59,4 +59,12 @@ public class PublicAnimeService {
         }
         return  anime;
     }
+    public int count() {
+        int count=PublicAnimeDao.count();
+        System.out.println("获取公共动漫总数: "+count);
+        return count;
+    }
+    public int countByName(String animeName) {
+        return PublicAnimeDao.countByName(animeName);
+    }
 }

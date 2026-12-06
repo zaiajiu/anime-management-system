@@ -10,6 +10,7 @@ import HomePage from './pages/HomePage';//主页
 import AnimePage from './pages/AnimePage';//动漫展示页
 import AddAnimePage from './pages/AddAnimePage';//添加页面
 import UpDateAnimePage  from './pages/UpDateAnimePage';//详情页（修改页）
+import PublicAnimePage from './pages/PublicAnimePage'//公共列表
 import ProtectedRoute from './components/ProtectedRoute';//路由守卫
 import GuestRoute from './components/GuestRoute';
 
@@ -27,6 +28,7 @@ var router = createBrowserRouter([
       { path: 'monitor', element: <ProtectedRoute><AnimePage /></ProtectedRoute> },
       { path: 'add', element: <ProtectedRoute><AddAnimePage /></ProtectedRoute> },
       { path:'update/:id', element:<ProtectedRoute><UpDateAnimePage /></ProtectedRoute>},
+      { path: 'public',element:<ProtectedRoute><PublicAnimePage /></ProtectedRoute>}
     ],
     
   },
