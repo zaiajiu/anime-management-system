@@ -42,6 +42,7 @@ public class PublicAnimeController {
         if (anime == null) {
             return Result.fail("动漫不存在");
         }
+        System.out.println("id动漫："+anime);
         return Result.ok(anime);
     }
     @GetMapping("/count")

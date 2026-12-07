@@ -163,7 +163,7 @@ export default function LoginPage() {
 
         {/**动漫展示卡片 */}
         {displayList.map((anime,index)=>(
-            <AnimeCard key={anime.id ?? index} anime={anime} />
+            <AnimeCard key={anime.id ?? index} anime={anime} onClick={() => navigate(`/update/${anime.id}`)}/>
         ))}
         </div>
 

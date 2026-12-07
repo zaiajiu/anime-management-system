@@ -159,7 +159,7 @@ public class PublicAnimeDao {
     {
         Animes animes=new Animes();
 
-        String sql = "SELECT * FROM anime WHERE id LIKE ?";
+        String sql = "SELECT * FROM anime_public WHERE id LIKE ?";
         try(Connection conn = DBCconfig.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sql);)
         {

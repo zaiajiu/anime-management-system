@@ -3,7 +3,7 @@ import { Card } from '@/components/ui/card'
 import { ImageOff } from 'lucide-react'
 import { useNavigate } from 'react-router-dom' 
 
-export default function AnimeCard({ anime }) {
+export default function AnimeCard({ anime, onClick }) {
   var BACKEND = 'http://localhost:8080';
   const navigate = useNavigate() 
   const [imgError, setImgError] = useState(false)
@@ -14,7 +14,7 @@ export default function AnimeCard({ anime }) {
     return BACKEND + path;
   }
   return (
-    <Card onClick={() => navigate(`/update/${anime.id}`)} className="w-48 h-64 p-0 overflow-hidden relative group border-0 rounded-lg transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20 active:scale-95 active:shadow-md cursor-pointer select-none">
+    <Card onClick={onClick}  className="w-48 h-64 p-0 overflow-hidden relative group border-0 rounded-lg transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20 active:scale-95 active:shadow-md cursor-pointer select-none">
       {/* 图片 / 兜底图容器：统一放大 + 过渡 */}
       <div className="w-full h-full transition-transform duration-300 ease-out group-hover:scale-110">
         {showFallback ? (

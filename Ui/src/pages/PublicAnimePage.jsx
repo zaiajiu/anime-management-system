@@ -140,13 +140,10 @@ export default function LoginPage() {
                 {sortOrder === 'DESC' ? '倒序' : '正序'}
                 </button>
         </div>
-        <div className='grid grid-cols-5 gap-x-20 gap-y-10 p-6'>
-        
-
-
+        <div className='grid grid-cols-5 gap-x-20 gap-y-10 p-6' >
         {/**动漫展示卡片 */}
         {displayList.map((anime,index)=>(
-            <AnimeCard key={anime.id ?? index} anime={anime} />
+                <AnimeCard key={anime.id ?? index} anime={anime} onClick={() => navigate(`/publicDetailsPage/${anime.id}`)}/>
         ))}
         </div>
 

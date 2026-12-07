@@ -94,3 +94,14 @@ export async function fetchPublicAnimeCountByName(animeName) {
   var res = await fetch(url, { method: 'GET', credentials: 'include' });
   return res.json();
 }
+
+export function fetchPublicAnimeById(id) {
+  return fetch(BASE_URL + '/' + id, { method: 'GET', credentials: 'include' })
+    .then(checkResponseStatus)
+    .then(function (res) { 
+      var json = res.json()
+      console.log("api:",json)
+      return json; 
+    })
+    .then(function (json) {  return checkLoginStatus(json); });
+}
