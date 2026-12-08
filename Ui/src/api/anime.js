@@ -58,6 +58,7 @@ export function fetchAnimeList(page,sortField,sortOrder) {
     .then(checkResponseStatus)
     .then(function (response) { return response.json(); })
     .then(function (json) {
+      console.log("animeApi:",json)
       json = checkLoginStatus(json);
       
       return json;

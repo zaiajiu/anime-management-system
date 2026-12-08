@@ -84,6 +84,7 @@ import org.slf4j.LoggerFactory;
         //order代表排序是顺序还是倒序
         public  static List<Animes> findAnimeAll(Integer userId,int offset,int size, String sortField, String sortOrder)
         {
+            System.out.println("进入查讯所有");
             List<Animes> AnimesListAll=new ArrayList<Animes>();
             // ★ 1. 白名单校验：把前端传的字段映射到数据库真实字段
             String dbColumn = "id"; // 默认
@@ -120,7 +121,6 @@ import org.slf4j.LoggerFactory;
                         z.setCreateTime(rs.getString("create_time"));
                         z.setUpdateTime(rs.getString("update_time"));
                         z.setDataSource(rs.getString("data_source"));
-                        z.setExternalId(rs.getString("external_id"));
                         z.setAnimeType(rs.getString("anime_type"));
                         z.setEpisodes(rs.getInt("episodes"));
                         z.setAiredDate(rs.getString("aired_date"));
@@ -182,7 +182,6 @@ import org.slf4j.LoggerFactory;
                         z.setCreateTime(rs.getString("create_time"));
                         z.setUpdateTime(rs.getString("update_time"));
                         z.setDataSource(rs.getString("data_source"));
-                        z.setExternalId(rs.getString("external_id"));
                         z.setAnimeType(rs.getString("anime_type"));
                         z.setEpisodes(rs.getInt("episodes"));
                         z.setAiredDate(rs.getString("aired_date"));
@@ -232,7 +231,6 @@ import org.slf4j.LoggerFactory;
                     z.setCreateTime(rs.getString("create_time"));
                     z.setUpdateTime(rs.getString("update_time"));
                     z.setDataSource(rs.getString("data_source"));
-                    z.setExternalId(rs.getString("external_id"));
                     z.setAnimeType(rs.getString("anime_type"));
                     z.setEpisodes(rs.getInt("episodes"));
                     z.setAiredDate(rs.getString("aired_date"));
@@ -296,7 +294,6 @@ import org.slf4j.LoggerFactory;
                     z.setCreateTime(rs.getString("create_time"));
                     z.setUpdateTime(rs.getString("update_time"));
                     z.setDataSource(rs.getString("data_source"));
-                    z.setExternalId(rs.getString("external_id"));
                     z.setAnimeType(rs.getString("anime_type"));
                     z.setEpisodes(rs.getInt("episodes"));
                     z.setAiredDate(rs.getString("aired_date"));

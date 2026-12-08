@@ -52,7 +52,7 @@ public class AnimeController {
         List<Animes> data = animeService.listAll(userId,offset,size,sortField,sortOrder);
 //        System.out.println("查询字段："+sortField);
 //        System.out.println("查询顺序："+sortOrder);
-//        System.out.println("查询动漫："+data);
+        System.out.println("查询动漫："+data);
         return Result.ok(data);
     }
 
@@ -61,9 +61,10 @@ public class AnimeController {
     @GetMapping("/{id:[0-9]+}")
     public Result<Animes> getById(@PathVariable Integer id,HttpServletRequest request) {
         Integer userId = (Integer) request.getSession().getAttribute("userId");
-        logger.info("查询单个动漫：id={}", id);
+        System.out.println("查询单个动漫：id={}"+id);
 
         Animes anime = animeService.getById(id,userId);
+        System.out.println("userId:"+userId+"id:"+id+"id:"+anime.getId()+"动漫："+anime);
         if (anime == null) {
             logger.warn("动漫不存在：id={}", id);
             return Result.fail("动漫不存在");
@@ -169,14 +170,11 @@ public class AnimeController {
             // 先查原记录
             Animes old = animeService.getById(id,userId);
             if (old == null) return Result.fail("动漫不存在");
-
             Animes anime = new Animes();
             anime.setId(id);
             anime.setAnimeName(animeName.trim());
             anime.setAnimeIntroduction(animeIntroduction);
             anime.setAnimeComment(animeComment);
-
-
             // 判断有没有传新图
             if (image != null && !image.isEmpty()) {
                 // 存新图
@@ -190,9 +188,15 @@ public class AnimeController {
                 // ★ 保留原图：把原路径回填，否则 DAO 会写成 null
                 anime.setImagePath(old.getImagePath());
             }
-            System.out.println("修改动漫"+anime);
             String err = animeService.update(anime,userId);
-            return err == null ? Result.ok(anime) : Result.fail(err);
+            if (err != null) {
+                return Result.fail(err);
+            }
+            else {
+                anime = animeService.getById(id,userId);
+                return Result.ok(anime);
+            }
+
         } catch (IOException e) {
             e.printStackTrace();
             return Result.fail("封面上传失败：" + e.getMessage());

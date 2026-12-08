@@ -32,6 +32,7 @@ export default function AnimeDetailPage() {
       .then((res) => {
         if (!alive) return
         if (res.success) {
+          
           const rawData = Array.isArray(res.data) ? res.data[0] : res.data
           setData(rawData)
           // 初始化编辑表单数据
@@ -90,7 +91,6 @@ export default function AnimeDetailPage() {
   // 提交修改
   const handleSave = async () => {
   if (!editData.animeName.trim()) return setError('动漫名称不能为空')
-
   setSubmitting(true)
   setError('')
   try {
@@ -106,6 +106,16 @@ export default function AnimeDetailPage() {
     const res = await updateAnime(id, updateParams)
     
     if (res.success) {
+      setIsEditing(false)
+      setData((prevData) => ({
+        ...prevData, // 保留原有的 id, createTime, imagePath 等
+        animeName: editData.animeName,
+        animeIntroduction: editData.animeIntroduction,
+        animeComment: editData.animeComment,
+        // 如果上传了新图片，后端通常会返回新的图片路径
+        // 如果后端返回了 res.data.imagePath，就用后端的，否则保留旧的
+        imagePath: res.data?.imagePath || prevData.imagePath
+      }))
       toast.success("修改成功")
     }
   } catch (err) {
