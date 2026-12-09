@@ -23,6 +23,8 @@ public class PublicAnimeController {
                                      @RequestParam(defaultValue = "DESC") String sortOrder) {
         int offset=(page-1)*size;
         List<Animes> data = publicAnimeService.findPublicAnimeAll(offset,size,sortField,sortOrder);
+        System.out.println("查看第"+page+"页");
+        System.out.println("返回动漫数量："+data.size());
         return Result.ok(data);
     }
     @GetMapping("/ByName")
@@ -33,7 +35,10 @@ public class PublicAnimeController {
                                                  @RequestParam(defaultValue = "id") String sortField,
                                                  @RequestParam(defaultValue = "DESC") String sortOrder){
         int offset=(page-1)*size;
+
         List<Animes> data =publicAnimeService.findPublicAnimeByName(animeName,offset,size,sortField,sortOrder);
+        System.out.println("查看第"+page+"页");
+        System.out.println("返回动漫数量："+data.size());
         return Result.ok(data);
     }
     @GetMapping("/{id:[0-9]+}")

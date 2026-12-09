@@ -34,12 +34,12 @@ public class AnimeService {
         if(listAllRedis==null){
             listAllRedis = AnimeDao.findAnimeAll(userId,offset,size,sortField,sortOrder);
             redisUtils.set(key,listAllRedis,60+ ThreadLocalRandom.current().nextInt(30));
-            System.out.println("数据库查询，数量："+listAllRedis.size());
+//            System.out.println("数据库查询，数量："+listAllRedis.size());
             return listAllRedis;
         }
-        System.out.println("缓存查询，数量："+listAllRedis.size());
+//        System.out.println("缓存查询，数量："+listAllRedis.size());
         Long time = redisUtils.getExpire(key);
-        System.out.println("animelist存活时间："+time);
+//        System.out.println("animelist存活时间："+time);
         return listAllRedis;
     }
 

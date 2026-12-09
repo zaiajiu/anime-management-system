@@ -49,10 +49,13 @@ public class AnimeController {
                                      @RequestParam(defaultValue = "DESC") String sortOrder) {
         Integer userId = (Integer) request.getSession().getAttribute("userId");
         int offset=(page-1)*size;
+
         List<Animes> data = animeService.listAll(userId,offset,size,sortField,sortOrder);
+        System.out.println("查看第"+page+"页");
+        System.out.println("返回动漫数量："+data.size());
 //        System.out.println("查询字段："+sortField);
 //        System.out.println("查询顺序："+sortOrder);
-        System.out.println("查询动漫："+data);
+//        System.out.println("查询动漫："+data);
         return Result.ok(data);
     }
 
@@ -61,7 +64,6 @@ public class AnimeController {
     @GetMapping("/{id:[0-9]+}")
     public Result<Animes> getById(@PathVariable Integer id,HttpServletRequest request) {
         Integer userId = (Integer) request.getSession().getAttribute("userId");
-        System.out.println("查询单个动漫：id={}"+id);
 
         Animes anime = animeService.getById(id,userId);
         System.out.println("userId:"+userId+"id:"+id+"id:"+anime.getId()+"动漫："+anime);
@@ -83,7 +85,6 @@ public class AnimeController {
         int offset=(page-1)*size;
         List<Animes> animeList = animeService.getByName(animeName,userId,offset,size,sortField,sortOrder);
         if (animeList == null) {
-            logger.warn("动漫不存在：名字={}", animeName);
             return Result.fail("动漫不存在");
         }
         logger.info("按名字获取动漫的数量："+animeList.size());

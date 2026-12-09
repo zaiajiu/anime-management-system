@@ -33,9 +33,8 @@ export default function LoginPage() {
   // 用于“跳转”输入框的值
   const [jumpPage, setJumpPage] = useState('');
 
-  const PAGE_SIZE = 9; 
+  const PAGE_SIZE = 10; 
   const totalPages = Math.ceil(total / PAGE_SIZE) || 1;
-  
   useEffect(function(){
     fetchPublicAnimeList(currentPage,sortField,sortOrder)
     .then(function(res){
