@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fetchPublicAnimeList,fetchPublicAnimeByName,fetchPublicAnimeCount } from '@/api/publicAnime'
+import { fetchPublicAnimeList,fetchPublicAnimeByName,fetchPublicAnimeCount,fetchPublicAnimeCountByName } from '@/api/publicAnime'
 import AnimeCard from '@/components/AnimeCard';
 import { Input } from '@/components/ui/input'
 import { Plus, Search, ArrowDownWideNarrow, ArrowUpNarrowWide } from 'lucide-react'
@@ -63,13 +63,22 @@ export default function LoginPage() {
 
 
   useEffect(() => {
+    if(keyword.trim()!==''){
+        fetchPublicAnimeCountByName(keyword).then((res) => {
+        if (res.success) {
+        setTotal(res.data); 
+        console.log("name:",res.data)
+        }
+    });
+    }
     // 总数
     fetchPublicAnimeCount().then((res) => {
         if (res.success) {
         setTotal(res.data); 
+        console.log("all:",res.data)
         }
     });
-  }, []); 
+  }, [keyword]); 
 
     // 计算要显示的页码（包含省略号）
     const getPageNumbers = () => {

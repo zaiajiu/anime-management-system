@@ -30,10 +30,11 @@ public class PublicAnimeDao {
 
     //名称搜索数量统计
     public static int countByName(String animeName){
-        String sql = "SELECT COUNT(*) FROM anime_public WHERE anime_name LIKE ?";
+        String sql = "SELECT COUNT(*) FROM anime_public WHERE anime_name LIKE ? OR tags LIKE ?";
         try(Connection conn = DBCconfig.getConnection();
-            PreparedStatement pstmt = conn.prepareStatement(sql);){
+            PreparedStatement pstmt = conn.prepareStatement(sql);) {
             pstmt.setString(1, "%"+animeName+"%");
+            pstmt.setString(2,"%"+animeName+"%");
             try(ResultSet rs=pstmt.executeQuery();) {
                 if (rs.next()) {
                     int count = rs.getInt(1);
@@ -100,6 +101,7 @@ public class PublicAnimeDao {
         }
         return AnimesListAll;
     }
+
     public  static List<Animes> findPublicAnimeByName(String animeName,int offset, int size, String sortField, String sortOrder){
         String dbColumn = "id";
         if ("name".equalsIgnoreCase(sortField)) {
@@ -116,12 +118,13 @@ public class PublicAnimeDao {
             order = "ASC";
         }
         List<Animes> AnimesListByName=new ArrayList<Animes>();
-        String sql = "SELECT * FROM anime_public WHERE anime_name LIKE ? ORDER BY "+dbColumn+" "+order+" LIMIT ?, ?";
+        String sql = "SELECT * FROM anime_public WHERE anime_name LIKE ? OR tags LIKE ? ORDER BY "+dbColumn+" "+order+" LIMIT ?, ?";
         try(Connection conn = DBCconfig.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sql);) {
             pstmt.setString(1, "%"+animeName+"%");
-            pstmt.setInt(2, offset);
-            pstmt.setInt(3, size);
+            pstmt.setString(2,"%"+animeName+"%");
+            pstmt.setInt(3, offset);
+            pstmt.setInt(4, size);
             try(ResultSet rs=pstmt.executeQuery()) {
                 while (rs.next()) {
                     Animes z = new Animes();

@@ -57,6 +57,7 @@ public class PublicAnimeController {
     @GetMapping("/name/count")
     public Result<Integer> countByName(@RequestParam String animeName, HttpServletRequest request) {
         int total = publicAnimeService.countByName(animeName);
+        System.out.println("name:"+total);
         return Result.ok(total);
     }
 }
