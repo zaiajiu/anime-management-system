@@ -25,7 +25,7 @@ export default function AnimeDetailPage() {
       .then((res) => {
         if (!alive) return
         if (res.success) {
-            console.log("公共详情页：",res)
+          console.log("allData:",res.data)
           const rawData = Array.isArray(res.data) ? res.data[0] : res.data
           setData(rawData)
         } else {
@@ -113,21 +113,20 @@ export default function AnimeDetailPage() {
               {/* 右侧：信息区 */}
               <div className="flex flex-col gap-6">
                   
-                    <div>
-                      <h2 className="text-2xl font-bold text-slate-900 mb-2">{data.animeName}</h2>
+                    <div className='text-black'>
+                      <div className="text-2xl font-bold mb-2">{data.animeName}</div>
                       {data.createTime && <p className="text-sm text-slate-400">收录于：{data.createTime.split(' ')[0]}</p>}
+                      <div>原名：{data.name}</div>
+                      <div>播出时间：{data.airedDate}</div>
+                      <div>动漫类型：{data.animeType}</div>
+                      <div>年龄分级：{data.rating}</div>
+                      <div>{data.tags}</div>
                     </div>
                     <div className="space-y-2">
                       <h3 className="text-sm font-semibold text-slate-700 border-b pb-2">简介</h3>
                       <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-wrap">
                         {data.animeIntroduction || '暂无简介'}
                       </p>
-                    </div>
-                    <div className="space-y-2">
-                      <h3 className="text-sm font-semibold text-slate-700 border-b pb-2">观后感</h3>
-                      <div className="bg-slate-50 rounded-lg p-4 text-sm text-slate-600 leading-relaxed whitespace-pre-wrap border border-slate-100">
-                        {data.animeComment || '暂无观后感'}
-                      </div>
                     </div>
 
               </div>
