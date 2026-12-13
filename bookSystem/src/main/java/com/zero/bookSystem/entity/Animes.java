@@ -162,7 +162,7 @@ public class Animes {
     }
     //原名
     private String nameOriginal;
-    public String getName() {
+    public String getNameOriginal() {
         return nameOriginal;
     }
     public void setNameOriginal(String nameOriginal) {

@@ -70,70 +70,86 @@ export default function AnimeDetailPage() {
   const showFallback = !data.imagePath || imgError
 
   return (
-    <div className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        {/* 页头 */}
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-3">
-            <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
-              <ArrowLeft className="w-5 h-5" />
-            </Button>
+  <div className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8 text-left">
+    <div className="max-w-6xl mx-auto">
+      <div className="flex items-center gap-3 mb-6">
+        <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
+          <ArrowLeft className="w-5 h-5" />
+        </Button>
+        <span className="text-sm text-slate-500">返回列表</span>
+      </div>
+
+      {error && (
+        <div className="mb-6 p-3 bg-red-50 border border-red-200 rounded-md text-red-600 text-sm">
+          {error}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8">
+        <div>
+          <div className="w-full aspect-[3/4] rounded-xl bg-slate-100 overflow-hidden shadow-lg">
+            {showFallback ? (
+              <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 gap-2">
+                <ImageOff className="w-10 h-10" strokeWidth={1.5} />
+                <span className="text-sm">暂无封面</span>
+              </div>
+            ) : (
+              <img
+                src={getImageUrl(data.imagePath)}
+                alt={data.animeName}
+                onError={() => setImgError(true)}
+                className="w-full h-full object-cover"
+              />
+            )}
           </div>
-          
         </div>
 
-        {error && (
-          <div className="mb-6 p-3 bg-red-50 border border-red-200 rounded-md text-red-600 text-sm">
-            {error}
-          </div>
-        )}
+        <div className="flex flex-col gap-6">
+          <div>
+            <h1 className="text-2xl font-bold text-slate-900!">{data.animeName}</h1>
+            <p className="text-sm text-slate-400 mb-4">{data.nameOriginal || '—'}</p>
 
-        <Card className="shadow-sm">
-          <CardContent className="p-6 md:p-8">
-            <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8">
-              {/* 左侧：封面图 */}
-              <div>
-                  <div className="w-full aspect-[3/4] rounded-lg border border-slate-200 bg-slate-50 overflow-hidden shadow-sm">
-                    {showFallback ? (
-                      <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 gap-2">
-                        <ImageOff className="w-10 h-10" strokeWidth={1.5} />
-                        <span className="text-sm">暂无封面</span>
-                      </div>
-                    ) : (
-                      <img
-                        src={getImageUrl(data.imagePath)}
-                        alt={data.animeName}
-                        onError={() => setImgError(true)}
-                        className="w-full h-full object-cover"
-                      />
-                    )}
-                  </div>
-              </div>
-
-              {/* 右侧：信息区 */}
-              <div className="flex flex-col gap-6">
-                  
-                    <div className='text-black'>
-                      <div className="text-2xl font-bold mb-2">{data.animeName}</div>
-                      {data.createTime && <p className="text-sm text-slate-400">收录于：{data.createTime.split(' ')[0]}</p>}
-                      <div>原名：{data.name}</div>
-                      <div>播出时间：{data.airedDate}</div>
-                      <div>动漫类型：{data.animeType}</div>
-                      <div>年龄分级：{data.rating}</div>
-                      <div>{data.tags}</div>
-                    </div>
-                    <div className="space-y-2">
-                      <h3 className="text-sm font-semibold text-slate-700 border-b pb-2">简介</h3>
-                      <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-wrap">
-                        {data.animeIntroduction || '暂无简介'}
-                      </p>
-                    </div>
-
-              </div>
+            <div className="flex items-center gap-3 mb-4">
+              <span className="text-2xl font-semibold text-amber-500">{data.score ?? '—'}</span>
+              <span className="text-xs text-slate-400">{data.ratingCount} 人评分</span>
+              <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                {data.status || '未知'}
+              </span>
             </div>
-          </CardContent>
-        </Card>
+
+            <div className="grid grid-cols-[64px_1fr] gap-x-4 gap-y-2 text-sm">
+              <span className="text-slate-400">年份</span>
+              <span className="text-slate-700">{data.airedDate || '—'}</span>
+              <span className="text-slate-400">类型</span>
+              <span className="text-slate-700">{data.animeType || '—'}</span>
+              <span className="text-slate-400">分级</span>
+              <span className="text-slate-700">{data.rating || '—'}</span>
+              <span className="text-slate-400">制作</span>
+              <span className="text-slate-700">{data.studios || '—'}</span>
+              <span className="text-slate-400">原作</span>
+              <span className="text-slate-700">{data.originalSource || '—'}</span>
+            </div>
+
+            {data.tags && (
+              <div className="flex flex-wrap gap-2 mt-4">
+                {data.tags.split(/[,，、]/).map((t) => (
+                  <span key={t} className="text-xs px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600">
+                    {t.trim()}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="text-sm font-semibold text-slate-700 border-b pb-2">简介</h3>
+            <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-wrap max-w-prose">
+              {data.animeIntroduction || '暂无简介'}
+            </p>
+          </div>
+        </div>
       </div>
     </div>
-  )
+  </div>
+)
 }

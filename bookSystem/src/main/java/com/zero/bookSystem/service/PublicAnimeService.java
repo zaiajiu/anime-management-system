@@ -54,10 +54,16 @@ public class PublicAnimeService {
         anime = redisUtils.get(key,new TypeReference<Animes>() {});
         if(anime==null){
             anime = PublicAnimeDao.findAnimesById(animeId);
+            System.out.println("数据库查询");
             redisUtils.set(key,anime,60+ ThreadLocalRandom.current().nextInt(30));
             return  anime;
         }
-        return  anime;
+        else {
+            System.out.println("缓存查询");
+            Long time = redisUtils.getExpire(key);
+            System.out.println("animelist存活时间："+time);
+            return  anime;
+        }
     }
     public int count() {
         int count=PublicAnimeDao.count();
