@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { Toaster } from '@/components/ui/sonner'
 import './index.css';
-
+import MusicPlayer from '@/components/MusicPlayer'
 import App from './App';
 import LoginPage from './pages/LoginPage';//登录页
 import HomePage from './pages/HomePage';//主页

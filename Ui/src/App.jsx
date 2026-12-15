@@ -3,6 +3,7 @@ import './App.css'
 import { Button } from './components/ui/button'
 import { Home, Monitor, Settings } from 'lucide-react';
 import { Toaster } from '@/components/ui/sonner'
+import MusicPlayer from '@/components/MusicPlayer'
 export default function App() {
   var location = useLocation();
   return (
@@ -19,7 +20,7 @@ export default function App() {
           >
             <Link to = '/'><Home className="mr-2 size-5" /> 首页</Link>
           </Button>
-
+          
           {/**公共动漫页导航按钮 */}
           <Button 
             variant={location.pathname.startsWith('/public') ? 'secondary' : 'ghost'} 
@@ -40,6 +41,7 @@ export default function App() {
       </aside>
       {/*右边主内容页 */}
       <main className='flex-1 bg-slate-50 p-6 rounded-xl shadow-sm overflow-y-auto'>
+         <MusicPlayer />
         <Outlet/>{/**为跳转页面占位 */}
       </main>
       <Toaster position="top-center" richColors />
