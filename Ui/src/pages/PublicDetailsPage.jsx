@@ -108,15 +108,6 @@ export default function AnimeDetailPage() {
           <div>
             <h1 className="text-2xl font-bold text-slate-900!">{data.animeName}</h1>
             <p className="text-sm text-slate-400 mb-4">{data.nameOriginal || '—'}</p>
-
-            <div className="flex items-center gap-3 mb-4">
-              <span className="text-2xl font-semibold text-amber-500">{data.score ?? '—'}</span>
-              <span className="text-xs text-slate-400">{data.ratingCount} 人评分</span>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
-                {data.status || '未知'}
-              </span>
-            </div>
-
             <div className="grid grid-cols-[64px_1fr] gap-x-4 gap-y-2 text-sm">
               <span className="text-slate-400">年份</span>
               <span className="text-slate-700">{data.airedDate || '—'}</span>

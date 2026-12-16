@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { toast } from 'sonner'
-import { ArrowLeft, Loader2, ImageOff, Edit2, Save, X } from 'lucide-react'
+import { ArrowLeft, Loader2, ImageOff, Edit2, Save, X,ImagePlus } from 'lucide-react'
 import { fetchAnimeById, updateAnime } from '@/api/anime'
 
 export default function AnimeDetailPage() {
@@ -178,13 +178,21 @@ export default function AnimeDetailPage() {
           )}
         </div>
 
+
+
+
         {error && (
           <div className="mb-6 p-3 bg-red-50 border border-red-200 rounded-md text-red-600 text-sm">
             {error}
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8">
+
+
+
+
+      {!isEditing ? (
+      <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8">
         <div>
           <div className="w-full aspect-[3/4] rounded-xl bg-slate-100 overflow-hidden shadow-lg">
             {showFallback ? (
@@ -206,27 +214,18 @@ export default function AnimeDetailPage() {
         <div className="flex flex-col gap-6">
           <div>
             <h1 className="text-2xl font-bold text-slate-900!">{data.animeName}</h1>
-            <p className="text-sm text-slate-400 mb-4">{data.nameOriginal || '—'}</p>
-
-            <div className="flex items-center gap-3 mb-4">
-              <span className="text-2xl font-semibold text-amber-500">{data.score ?? '—'}</span>
-              <span className="text-xs text-slate-400">{data.ratingCount} 人评分</span>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
-                {data.status || '未知'}
-              </span>
-            </div>
-
+            <p className="text-sm text-slate-400 mb-4">{data.nameOriginal || 'null'}</p>
             <div className="grid grid-cols-[64px_1fr] gap-x-4 gap-y-2 text-sm">
               <span className="text-slate-400">年份</span>
-              <span className="text-slate-700">{data.airedDate || '—'}</span>
+              <span className="text-slate-700">{data.airedDate || 'null'}</span>
               <span className="text-slate-400">类型</span>
-              <span className="text-slate-700">{data.animeType || '—'}</span>
+              <span className="text-slate-700">{data.animeType || 'null'}</span>
               <span className="text-slate-400">分级</span>
-              <span className="text-slate-700">{data.rating || '—'}</span>
+              <span className="text-slate-700">{data.rating || 'null'}</span>
               <span className="text-slate-400">制作</span>
-              <span className="text-slate-700">{data.studios || '—'}</span>
+              <span className="text-slate-700">{data.studios || 'null'}</span>
               <span className="text-slate-400">原作</span>
-              <span className="text-slate-700">{data.originalSource || '—'}</span>
+              <span className="text-slate-700">{data.originalSource || 'null'}</span>
             </div>
 
             {data.tags && (
@@ -248,6 +247,91 @@ export default function AnimeDetailPage() {
           </div>
         </div>
       </div>
+      ):(
+        <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8">
+        <div>
+          <div className="w-full aspect-[3/4] rounded-xl bg-slate-100 overflow-hidden shadow-lg">
+            {showFallback ? (
+              <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 gap-2">
+                <ImageOff className="w-10 h-10" strokeWidth={1.5} />
+                <span className="text-sm">暂无封面</span>
+              </div>
+            ) : (
+              <label className="block cursor-pointer group relative">
+      <div className="w-full aspect-[3/4] rounded-xl bg-slate-100 overflow-hidden shadow-lg border-2 border-dashed border-indigo-300 hover:border-indigo-500 transition-colors">
+        {preview ? (
+          // 选了新图，先预览新图
+          <img src={preview} alt="预览" className="w-full h-full object-cover" />
+        ) : !showFallback ? (
+          // 没选新图，显示原图，并盖一层遮罩提示
+          <>
+            <img
+              src={getImageUrl(data.imagePath)}
+              alt={data.animeName}
+              className="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity"
+            />
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-white font-medium bg-black/30 gap-1.5">
+              <ImagePlus className="w-7 h-7" />
+              <span className="text-sm">点击更换封面</span>
+            </div>
+          </>
+        ) : (
+          // 原本没图，直接提示上传
+          <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 gap-2">
+            <ImagePlus className="w-10 h-10" strokeWidth={1.5} />
+            <span className="text-sm">点击上传封面</span>
+          </div>
+        )}
+      </div>
+      {/* 隐藏的文件选择框，点上面的 label 会触发它 */}
+      <input
+        type="file"
+        accept="image/*"
+        onChange={handleImageChange}
+        className="hidden"
+      />
+    </label>
+            )}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-6">
+          <div>
+            <Input className="text-2xl font-bold text-slate-900!" value={data.animeName} />
+            
+            <div className="grid grid-cols-[64px_1fr] gap-x-4 gap-y-2 text-sm">
+             <span className="text-sm text-slate-400 mb-4">原名</span>
+             <Input value={data.nameOriginal} /> 
+              <span className="text-slate-400">年份</span>
+              <Input value={data.airedDate} />
+              <span className="text-slate-400">类型</span>
+              <Input value={data.animeType} />
+              <span className="text-slate-400">分级</span>
+              <Input value={data.rating} />
+              <span className="text-slate-400">制作</span>
+              <Input value={data.studios} />
+              <span className="text-slate-400">原作</span>
+              <Input value={data.originalSource} />
+            </div>
+
+            {data.tags && (
+              <div className="flex flex-wrap gap-2 mt-4">
+                {data.tags.split(/[,，、]/).map((t) => (
+                  <span key={t} className="text-xs px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600">
+                    {t.trim()}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="text-sm font-semibold text-slate-700 border-b pb-2">简介</h3>
+              <input value={data.animeIntroduction} />
+          </div>
+        </div>
+      </div>
+      )}
       </div>
     </div>
   )
