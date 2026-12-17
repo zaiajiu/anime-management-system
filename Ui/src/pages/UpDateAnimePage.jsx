@@ -100,18 +100,32 @@ export default function AnimeDetailPage() {
       animeIntroduction: editData.animeIntroduction,
       animeComment: editData.animeComment,
       image: newFile, // 如果没有选新图，这就是 null
+      nameOriginal: editData.nameOriginal,
+      animeType: editData.animeType,
+      airedDate: editData.airedDate,
+      rating: editData.rating,
+      studios: editData.studios,
+      originalSource: editData.originalSource,
     }
 
     // 2. 直接把普通对象传给接口
     const res = await updateAnime(id, updateParams)
     
     if (res.success) {
+      console.log("修改：",res)
       setIsEditing(false)
       setData((prevData) => ({
+        
         ...prevData, // 保留原有的 id, createTime, imagePath 等
         animeName: editData.animeName,
         animeIntroduction: editData.animeIntroduction,
         animeComment: editData.animeComment,
+        nameOriginal: editData.nameOriginal,
+        animeType: editData.animeType,
+        airedDate: editData.airedDate,
+        rating: editData.rating,
+        studios: editData.studios,
+        originalSource: editData.originalSource,
         // 如果上传了新图片，后端通常会返回新的图片路径
         // 如果后端返回了 res.data.imagePath，就用后端的，否则保留旧的
         imagePath: res.data?.imagePath || prevData.imagePath
@@ -297,21 +311,21 @@ export default function AnimeDetailPage() {
 
         <div className="flex flex-col gap-6">
           <div>
-            <Input className="text-2xl font-bold text-slate-900!" value={data.animeName} />
+            <Input className="text-2xl font-bold text-slate-900!" value={editData.animeName} onChange={(e) => setEditData((prev) => ({ ...prev, animeName: e.target.value }))}/>
             
             <div className="grid grid-cols-[64px_1fr] gap-x-4 gap-y-2 text-sm">
              <span className="text-sm text-slate-400 mb-4">原名</span>
-             <Input value={data.nameOriginal} /> 
+             <Input value={editData.nameOriginal} onChange={(e) => setEditData((prev) => ({ ...prev, nameOriginal: e.target.value }))}/> 
               <span className="text-slate-400">年份</span>
-              <Input value={data.airedDate} />
+              <Input value={editData.airedDate} onChange={(e) => setEditData((prev) => ({ ...prev, airedDate: e.target.value }))}/>
               <span className="text-slate-400">类型</span>
-              <Input value={data.animeType} />
+              <Input value={editData.animeType} onChange={(e) => setEditData((prev) => ({ ...prev, animeType: e.target.value }))}/>
               <span className="text-slate-400">分级</span>
-              <Input value={data.rating} />
+              <Input value={editData.rating} onChange={(e) => setEditData((prev) => ({ ...prev, rating: e.target.value }))}/>
               <span className="text-slate-400">制作</span>
-              <Input value={data.studios} />
+              <Input value={editData.studios} onChange={(e) => setEditData((prev) => ({ ...prev, studios: e.target.value }))}/>
               <span className="text-slate-400">原作</span>
-              <Input value={data.originalSource} />
+              <Input value={editData.originalSource} onChange={(e) => setEditData((prev) => ({ ...prev, originalSource: e.target.value }))}/>
             </div>
 
             {data.tags && (
@@ -327,7 +341,7 @@ export default function AnimeDetailPage() {
 
           <div className="space-y-2">
             <h3 className="text-sm font-semibold text-slate-700 border-b pb-2">简介</h3>
-              <input value={data.animeIntroduction} />
+              <input value={editData.animeIntroduction} onChange={(e) => setEditData((prev) => ({ ...prev, animeIntroduction: e.target.value }))}/>
           </div>
         </div>
       </div>

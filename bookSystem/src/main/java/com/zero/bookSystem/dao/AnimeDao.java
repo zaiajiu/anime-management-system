@@ -320,7 +320,7 @@ import org.slf4j.LoggerFactory;
     public  static boolean updateAnime(Animes animes,Integer userId)
         {
             String sql = "UPDATE anime "
-                    + "SET anime_name=?, image_path=?, anime_introduction=?, anime_comment=? "
+                    + "SET anime_name=?, image_path=?, anime_introduction=?, anime_comment=? ,name_original=?,aired_date=?,anime_type=?,rating=?,studios=?,original_source=? "
                     + "WHERE id=? AND user_id=?";
             try(Connection conn = DBCconfig.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(sql);
@@ -330,8 +330,14 @@ import org.slf4j.LoggerFactory;
                 pstmt.setString(2,animes.getImagePath());
                 pstmt.setString(3,animes.getAnimeIntroduction());
                 pstmt.setString(4,animes.getAnimeComment());
-                pstmt.setInt(5,animes.getId());
-                pstmt.setInt(6,userId);
+                pstmt.setString(5,animes.getNameOriginal());
+                pstmt.setString(6,animes.getAiredDate());
+                pstmt.setString(7,animes.getAnimeType());
+                pstmt.setString(8,animes.getRating());
+                pstmt.setString(9,animes.getStudios());
+                pstmt.setString(10,animes.getOriginalSource());
+                pstmt.setInt(11,animes.getId());
+                pstmt.setInt(12,userId);
                 int rows = pstmt.executeUpdate();
                 return rows > 0;
             }catch (SQLException e) {

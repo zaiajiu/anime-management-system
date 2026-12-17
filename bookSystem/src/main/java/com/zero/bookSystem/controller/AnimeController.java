@@ -164,6 +164,12 @@ public class AnimeController {
             @RequestParam(value = "animeIntroduction", required = false) String animeIntroduction,
             @RequestParam(value = "animeComment", required = false) String animeComment,
             @RequestParam(value = "image", required = false) MultipartFile image,
+            @RequestParam(value = "nameOriginal" , required = false) String nameOriginal,
+            @RequestParam(value = "animeType", required = false) String animeType,
+            @RequestParam(value = "airedDate", required = false) String airedDate,
+            @RequestParam(value = "rating", required = false) String rating,
+            @RequestParam(value = "studios", required = false) String studios,
+            @RequestParam(value = "originalSource", required = false) String originalSource,
             HttpServletRequest request
     ) {
         Integer userId = (Integer) request.getSession().getAttribute("userId");
@@ -176,6 +182,12 @@ public class AnimeController {
             anime.setAnimeName(animeName.trim());
             anime.setAnimeIntroduction(animeIntroduction);
             anime.setAnimeComment(animeComment);
+            anime.setNameOriginal(nameOriginal);
+            anime.setAnimeType(animeType);
+            anime.setAiredDate(airedDate);
+            anime.setRating(rating);
+            anime.setStudios(studios);
+            anime.setOriginalSource(originalSource);
             // 判断有没有传新图
             if (image != null && !image.isEmpty()) {
                 // 存新图
