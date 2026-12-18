@@ -24,6 +24,8 @@ export default function AnimeDetailPage() {
   const [imgError, setImgError] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 
+
+
   // 获取详情数据
   useEffect(() => {
     let alive = true
@@ -40,6 +42,19 @@ export default function AnimeDetailPage() {
             animeName: rawData.animeName || '',
             animeIntroduction: rawData.animeIntroduction || '',
             animeComment: rawData.animeComment || '',
+            animeName: data.animeName || '',
+            animeIntroduction: data.animeIntroduction || '',
+            animeComment: data.animeComment || '',
+            nameOriginal: data.nameOriginal || '',
+            airedDate: data.airedDate || '',
+            animeType: data.animeType || '',
+            rating: data.rating || '',
+            studios: data.studios || '',
+            originalSource: data.originalSource || '',
+            tags: data.tags || '',
+            status: data.status || '',
+            score: data.score ?? '',
+            ratingCount: data.ratingCount ?? '',
           })
         } else {
           throw new Error(res.message || '获取详情失败')
@@ -85,6 +100,16 @@ export default function AnimeDetailPage() {
       animeName: data.animeName || '',
       animeIntroduction: data.animeIntroduction || '',
       animeComment: data.animeComment || '',
+      nameOriginal: data.nameOriginal || '',
+      airedDate: data.airedDate || '',
+      animeType: data.animeType || '',
+      rating: data.rating || '',
+      studios: data.studios || '',
+      originalSource: data.originalSource || '',
+      tags: data.tags || '',
+      status: data.status || '',
+      score: data.score ?? '',
+      ratingCount: data.ratingCount ?? '',
     })
   }
 
@@ -115,8 +140,7 @@ export default function AnimeDetailPage() {
       console.log("修改：",res)
       setIsEditing(false)
       setData((prevData) => ({
-        
-        ...prevData, // 保留原有的 id, createTime, imagePath 等
+        ...prevData, 
         animeName: editData.animeName,
         animeIntroduction: editData.animeIntroduction,
         animeComment: editData.animeComment,
@@ -126,11 +150,12 @@ export default function AnimeDetailPage() {
         rating: editData.rating,
         studios: editData.studios,
         originalSource: editData.originalSource,
-        // 如果上传了新图片，后端通常会返回新的图片路径
-        // 如果后端返回了 res.data.imagePath，就用后端的，否则保留旧的
         imagePath: res.data?.imagePath || prevData.imagePath
       }))
       toast.success("修改成功")
+      useEffect(() => {
+  console.log("data 真正更新了：", data)
+}, [data])
     }
   } catch (err) {
     toast.error("修改失败")
@@ -314,7 +339,7 @@ export default function AnimeDetailPage() {
             <Input className="text-2xl font-bold text-slate-900!" value={editData.animeName} onChange={(e) => setEditData((prev) => ({ ...prev, animeName: e.target.value }))}/>
             
             <div className="grid grid-cols-[64px_1fr] gap-x-4 gap-y-2 text-sm">
-             <span className="text-sm text-slate-400 mb-4">原名</span>
+             <span className="text-slate-400">原名</span>
              <Input value={editData.nameOriginal} onChange={(e) => setEditData((prev) => ({ ...prev, nameOriginal: e.target.value }))}/> 
               <span className="text-slate-400">年份</span>
               <Input value={editData.airedDate} onChange={(e) => setEditData((prev) => ({ ...prev, airedDate: e.target.value }))}/>

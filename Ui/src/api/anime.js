@@ -103,7 +103,6 @@ export function fetchAnimeByName(animeName,page,sortField,sortOrder) {
     .then(function (response) { return response.json(); })
     .then(function (json) {
       json = checkLoginStatus(json);
-      console.log('animeApi', '获取动漫成功', json);
       return json;
     })
     .catch(function (error) {
@@ -150,8 +149,13 @@ export function updateAnime(id, params) {
   formData.append('animeName', params.animeName);
   formData.append('animeIntroduction', params.animeIntroduction || '');
   formData.append('animeComment', params.animeComment || '');
+  formData.append('nameOriginal',params.nameOriginal || '');
+  formData.append('rating',params.rating || '');
+  formData.append('studios',params.studios || '');
+  formData.append('originalSource',params.originalSource || '');
+  formData.append('animeType',params.animeType);
+  formData.append('airedDate',params.airedDate);
   if (params.image) formData.append('image', params.image);
-
   return fetch(BASE_URL + '/' + id, { method: 'PUT', credentials: 'include', body: formData })
     .then(checkResponseStatus)
     .then(function (res) { return res.json(); })

@@ -11,4 +11,5 @@ public class UpdateProfileRequest {
     public void setAvatar(String avatar) { this.avatar = avatar; }
     public String getSignature() { return signature; }
     public void setSignature(String signature) { this.signature = signature; }
+
 }

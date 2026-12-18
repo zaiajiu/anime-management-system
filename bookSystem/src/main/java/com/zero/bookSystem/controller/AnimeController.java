@@ -201,7 +201,9 @@ public class AnimeController {
                 // ★ 保留原图：把原路径回填，否则 DAO 会写成 null
                 anime.setImagePath(old.getImagePath());
             }
+            System.out.println("AnimeController："+anime);
             String err = animeService.update(anime,userId);
+            System.out.println("AnimeController_："+err);
             if (err != null) {
                 return Result.fail(err);
             }
