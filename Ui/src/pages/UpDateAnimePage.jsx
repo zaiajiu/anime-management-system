@@ -42,19 +42,16 @@ export default function AnimeDetailPage() {
             animeName: rawData.animeName || '',
             animeIntroduction: rawData.animeIntroduction || '',
             animeComment: rawData.animeComment || '',
-            animeName: data.animeName || '',
-            animeIntroduction: data.animeIntroduction || '',
-            animeComment: data.animeComment || '',
-            nameOriginal: data.nameOriginal || '',
-            airedDate: data.airedDate || '',
-            animeType: data.animeType || '',
-            rating: data.rating || '',
-            studios: data.studios || '',
-            originalSource: data.originalSource || '',
-            tags: data.tags || '',
-            status: data.status || '',
-            score: data.score ?? '',
-            ratingCount: data.ratingCount ?? '',
+            nameOriginal: rawData.nameOriginal || '',
+            airedDate: rawData.airedDate || '',
+            animeType: rawData.animeType || '',
+            rating: rawData.rating || '',
+            studios: rawData.studios || '',
+            originalSource: rawData.originalSource || '',
+            tags: rawData.tags || '',
+            status: rawData.status || '',
+            score: rawData.score ?? '',
+            ratingCount: rawData.ratingCount ?? '',
           })
         } else {
           throw new Error(res.message || '获取详情失败')
@@ -153,9 +150,6 @@ export default function AnimeDetailPage() {
         imagePath: res.data?.imagePath || prevData.imagePath
       }))
       toast.success("修改成功")
-      useEffect(() => {
-  console.log("data 真正更新了：", data)
-}, [data])
     }
   } catch (err) {
     toast.error("修改失败")
@@ -342,7 +336,7 @@ export default function AnimeDetailPage() {
              <span className="text-slate-400">原名</span>
              <Input value={editData.nameOriginal} onChange={(e) => setEditData((prev) => ({ ...prev, nameOriginal: e.target.value }))}/> 
               <span className="text-slate-400">年份</span>
-              <Input value={editData.airedDate} onChange={(e) => setEditData((prev) => ({ ...prev, airedDate: e.target.value }))}/>
+              <Input type="date" value={editData.airedDate} onChange={(e) => setEditData((prev) => ({ ...prev, airedDate: e.target.value }))}/>
               <span className="text-slate-400">类型</span>
               <Input value={editData.animeType} onChange={(e) => setEditData((prev) => ({ ...prev, animeType: e.target.value }))}/>
               <span className="text-slate-400">分级</span>
