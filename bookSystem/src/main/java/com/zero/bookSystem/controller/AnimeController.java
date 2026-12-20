@@ -112,6 +112,12 @@ public class AnimeController {
             @RequestParam(value = "animeIntroduction", required = false) String animeIntroduction,
             @RequestParam(value = "animeComment", required = false) String animeComment,
             @RequestParam(value = "image", required = false) MultipartFile image,
+            @RequestParam(value = "nameOriginal" , required = false) String nameOriginal,
+            @RequestParam(value = "animeType", required = false) String animeType,
+            @RequestParam(value = "airedDate", required = false) String airedDate,
+            @RequestParam(value = "rating", required = false) String rating,
+            @RequestParam(value = "studios", required = false) String studios,
+            @RequestParam(value = "originalSource", required = false) String originalSource,
             @RequestParam("token") String token,
             HttpServletRequest request
     ) {
@@ -140,12 +146,18 @@ public class AnimeController {
 
             // ② 组装实体并入库
             Animes anime = new Animes();
+            anime.setImagePath(imagePath);
+            anime.setUserId(userId);
             anime.setAnimeName(animeName.trim());
             anime.setAnimeIntroduction(animeIntroduction);
             anime.setAnimeComment(animeComment);
-            anime.setImagePath(imagePath);   // 只存 /uploads/xxx.jpg
-            anime.setUserId(userId);
-
+            anime.setNameOriginal(nameOriginal);
+            anime.setAnimeType(animeType);
+            anime.setAiredDate(airedDate);
+            anime.setRating(rating);
+            anime.setStudios(studios);
+            anime.setOriginalSource(originalSource);
+            System.out.println("控制层新增动漫："+anime);
             String err = animeService.add(anime);
             return err == null ? Result.ok(anime) : Result.fail(err);
         } catch (IOException e) {

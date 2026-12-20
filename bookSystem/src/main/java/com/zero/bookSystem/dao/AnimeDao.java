@@ -20,10 +20,9 @@ import org.slf4j.LoggerFactory;
 
 
     private static final Logger logger = LoggerFactory.getLogger(AnimeDao.class);
-        //添加动漫，id，createTime，updataTime数据库会自动生成,后续传值只需要按传剩下五个
-        public static boolean add(Animes z)//以Animes类为蓝本，创建一个z对象用于接收调用此
+        public static boolean add(Animes z)
         {
-            String sql = "INSERT INTO anime(image_path, anime_name, anime_introduction, anime_comment, user_id,pinyin_name) VALUES (?, ?, ?, ?, ?,?)";
+            String sql = "INSERT INTO anime(image_path, anime_name, anime_introduction, anime_comment, user_id,pinyin_name,name_original,aired_date,anime_type,rating,studios,original_source) VALUES (?, ?, ?, ?, ?,?,?,?,?,?,?,?)";
             try(Connection conn = DBCconfig.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(sql);)
             {
@@ -33,6 +32,12 @@ import org.slf4j.LoggerFactory;
                 pstmt.setString(4, z.getAnimeComment());
                 pstmt.setInt(5, z.getUserId());
                 pstmt.setString(6, z.getPinyinName());
+                pstmt.setString(7, z.getNameOriginal());
+                pstmt.setString(8, z.getAiredDate());
+                pstmt.setString(9, z.getAnimeType());
+                pstmt.setString(10,z.getRating());
+                pstmt.setString(11, z.getStudios());
+                pstmt.setString(12, z.getOriginalSource());
                 int rows = pstmt.executeUpdate();
                 return rows > 0;
             } catch (SQLException e) {

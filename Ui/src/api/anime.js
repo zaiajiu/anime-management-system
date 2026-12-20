@@ -133,8 +133,14 @@ export function createAnime(params) {
   formData.append('animeName', params.animeName);
   formData.append('animeIntroduction', params.animeIntroduction || '');
   formData.append('animeComment', params.animeComment || '');
+  formData.append('nameOriginal',params.nameOriginal || '');
+  formData.append('rating',params.rating || '');
+  formData.append('studios',params.studios || '');
+  formData.append('originalSource',params.originalSource || '');
+  formData.append('animeType',params.animeType);
+  formData.append('airedDate',params.airedDate);
   console.log("animeApi","token:",params.token);
-  console.log("params: ",params.animeName)
+  console.log("params: ",params)
   if (params.token) formData.append('token',params.token);
   if (params.image) formData.append('image', params.image);
 

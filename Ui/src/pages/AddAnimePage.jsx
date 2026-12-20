@@ -15,8 +15,18 @@ export default function AddAnimePage() {
   // 表单文本数据：名称、简介、观后感
   const [data, setData] = useState({
     animeName: '',
-    anime_introduction: '',
-    anime_comment: '',
+    animeIntroduction: '',
+    animeComment: '',
+    nameOriginal:'',
+    airedDate:'',
+    animeType:'',
+    rating:'',
+    studios:'',
+    originalSource:'',
+    tags:'',
+    status:'',
+    score:'',
+    ratingCount:'',
   })
 
   // 选中的图片文件对象（FormData 提交用）
@@ -71,13 +81,23 @@ export default function AddAnimePage() {
     setError('')
 
     try {
-        // 把你要传的字段组装成一个普通对象
+        // 把要传的字段组装成一个普通对象
         const payload = {
             animeName: data.animeName,
-            animeIntroduction: data.anime_introduction, // 注意这里改成接口认的驼峰名
-            animeComment: data.anime_comment,           // 改成接口认的驼峰名
+            animeIntroduction: data.animeIntroduction, 
+            animeComment: data.animeComment,           
             image: file,
-            token: token, // 确保这个 token 是字符串！
+            token: token, 
+            nameOriginal:data.nameOriginal,
+            airedDate:data.airedDate,
+            animeType:data.animeType,
+            rating:data.rating,
+            studios:data.studios,
+            originalSource:data.originalSource,
+            tags:data.tags,
+            status:data.status,
+            score:data.score,
+            ratingCount:data.ratingCount,
         }
 
         console.log('提交的参数：', payload)
@@ -116,8 +136,6 @@ export default function AddAnimePage() {
           </div>
         )}
 
-        <Card className="shadow-sm">
-          <CardContent className="p-6">
             <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-8">
               {/* 左侧：封面图 */}
               <div>
@@ -138,7 +156,6 @@ export default function AddAnimePage() {
                   </div>
                   <input type="file" accept="image/*" onChange={handleImageChange} className="hidden" />
                 </label>
-                <p className="text-xs text-slate-400 mt-2">建议竖图，比例 3:4</p>
               </div>
 
               {/* 右侧：表单 */}
@@ -155,6 +172,75 @@ export default function AddAnimePage() {
                   />
                 </div>
 
+                <div className="space-y-2">
+                  <Label htmlFor="nameOriginal">
+                    动漫别名（原名）
+                  </Label>
+                  <Input
+                    id="nameOriginal"
+                    value={data.nameOriginal}
+                    onChange={handleChange('nameOriginal')}
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="airedDate">
+                    最早播出时间
+                  </Label>
+                  <Input
+                    id="airedDate"
+                    value={data.airedDate}
+                    onChange={handleChange('airedDate')}
+                    type="date"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="animeType">
+                    动漫类型
+                  </Label>
+                  <Input
+                    id="animeType"
+                    value={data.animeType}
+                    onChange={handleChange('animeType')}
+                    placeholder='例如：TV,ove'
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="rating">
+                    年龄分级
+                  </Label>
+                  <Input
+                    id="rating"
+                    value={data.rating}
+                    onChange={handleChange('rating')}
+                    placeholder='例如：R-18'
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="studios">
+                    制作
+                  </Label>
+                  <Input
+                    id="studios"
+                    value={data.studios}
+                    onChange={handleChange('studios')}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="originalSource">
+                    原作
+                  </Label>
+                  <Input
+                    id="originalSource"
+                    value={data.originalSource}
+                    onChange={handleChange('originalSource')}
+                    placeholder='例如：原创，漫画改编'
+                  />
+                </div>
                 <div className="space-y-2">
                   <Label htmlFor="anime_introduction">简介</Label>
                   <textarea
@@ -180,9 +266,7 @@ export default function AddAnimePage() {
                 </div>
               </div>
             </div>
-          </CardContent>
-
-          <CardFooter className="flex items-center justify-end gap-3 border-t bg-slate-50/50 px-6 py-4">
+            
             <Button variant="outline" onClick={() => navigate(-1)} disabled={submitting}>
               取消
             </Button>
@@ -199,8 +283,6 @@ export default function AddAnimePage() {
                 </>
               )}
             </Button>
-          </CardFooter>
-        </Card>
       </div>
     </div>
   )

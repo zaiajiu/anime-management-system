@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react';
 import { fetchAnimeList,fetchAnimeByName,fetchAnimeCount,fetchAnimeCountByName } from '@/api/anime'
 import AnimeCard from '@/components/AnimeCard';
 import { Input } from '@/components/ui/input'
-import { Plus, Search, ArrowDownWideNarrow, ArrowUpNarrowWide } from 'lucide-react'
+import { Plus, Search, ArrowDownWideNarrow, ArrowUpNarrowWide,Edit2,X } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
+import { Button } from '@/components/ui/button'
 import { useSearchParams } from 'react-router-dom'
 import {
   Pagination,
@@ -41,7 +42,7 @@ export default function LoginPage() {
 //   var [sortOrder, setSortOrder] = useState('DESC') // 排序方向，默认倒序
 //   // 当前页码，默认第 1 页
 //   const [currentPage, setCurrentPage] = useState(1);
-
+  const [isEditing, setIsEditing] = useState(false) 
   // 后端返回的总条数，用来算总页数
   const [total, setTotal] = useState(0);
   // 用于“跳转”输入框的值
@@ -181,11 +182,23 @@ export default function LoginPage() {
                 )}
                 {sortOrder === 'DESC' ? '倒序' : '正序'}
                 </button>
+                {/* 编辑/保存按钮 */}
+                          {!isEditing ? (
+                            <Button onClick={() => setIsEditing(true)} className="gap-2">
+                              <Edit2 className="w-4 h-4" /> 编辑
+                            </Button>
+                          ) : (
+                            <div className="flex gap-2">
+                              <Button variant="outline" onClick={() => setIsEditing(false)} className="gap-2">
+                                <X className="w-4 h-4" /> 取消
+                              </Button>
+                            </div>
+                          )}
         </div>
         <div className='grid grid-cols-5 gap-x-20 gap-y-10 p-6'>
         
         {/**新增卡片 */}
-        {keyword.trim() !== '' && (<Card onClick={() => navigate('/add')}
+        {keyword.trim() == '' && (<Card onClick={() => navigate('/add')}
             className="w-48 h-64 
             p-0 overflow-hidden relative group border-0 
             rounded-lg transition-all duration-300 ease-out 
