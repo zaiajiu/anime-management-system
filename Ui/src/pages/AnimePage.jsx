@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
-import { fetchAnimeList,fetchAnimeByName,fetchAnimeCount,fetchAnimeCountByName } from '@/api/anime'
+import { fetchAnimeList,fetchAnimeByName,fetchAnimeCount,fetchAnimeCountByName,deleteAnimeBatch } from '@/api/anime'
 import AnimeCard from '@/components/AnimeCard';
 import { Input } from '@/components/ui/input'
-import { Plus, Search, ArrowDownWideNarrow, ArrowUpNarrowWide,Edit2,X } from 'lucide-react'
+import { Plus, Search, ArrowDownWideNarrow, ArrowUpNarrowWide,Edit2,X,Check, CheckSquare, Trash2 } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { useNavigate } from 'react-router-dom'
-import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useSearchParams } from 'react-router-dom'
+import { toast } from 'sonner'
 import {
   Pagination,
   PaginationContent,
@@ -34,6 +34,7 @@ export default function LoginPage() {
   var list = listState[0];
   var setList = listState[1];
   const navigate = useNavigate()
+  const [selectedIds, setSelectedIds] = useState([])//删除id
 
 //   var [searchMode, setSearchMode] = useState(false)   // 是否进入搜索状态
 //   var [keyword, setKeyword] = useState('')            // 搜索关键字
@@ -51,6 +52,16 @@ export default function LoginPage() {
   const PAGE_SIZE = 9; 
   const totalPages = Math.ceil(total / PAGE_SIZE) || 1;
   
+const toggleSelect = (id) => {
+  setSelectedIds((prev) => {
+    if (prev.includes(id)) {
+      return prev.filter((x) => x !== id)   // 返回剔除后的新数组
+    } else {
+      return [...prev, id]                  // 返回新增后的新数组
+    }
+  })
+}
+
   useEffect(function(){
     fetchAnimeList(currentPage, sortField, sortOrder)
     .then(function(res){
@@ -198,7 +209,7 @@ export default function LoginPage() {
         <div className='grid grid-cols-5 gap-x-20 gap-y-10 p-6'>
         
         {/**新增卡片 */}
-        {keyword.trim() == '' && (<Card onClick={() => navigate('/add')}
+        {!isEditing && keyword.trim() == '' && (<Card onClick={() => navigate('/add')}
             className="w-48 h-64 
             p-0 overflow-hidden relative group border-0 
             rounded-lg transition-all duration-300 ease-out 
@@ -213,11 +224,42 @@ export default function LoginPage() {
                 </div>
         </Card>
         )}
+        
 
-        {/**动漫展示卡片 */}
-        {displayList.map((anime,index)=>(
-            <AnimeCard key={anime.id ?? index} anime={anime} onClick={() => navigate(`/update/${anime.id}`)}/>
-        ))}
+
+        <>
+  {displayList.map((anime, index) => (
+    <div key={anime.id ?? index} className="relative">
+      <AnimeCard
+        anime={anime}
+        onClick={() => {
+          if (isEditing) {
+            toggleSelect(anime.id)   // 多选模式下点卡片 = 选中/取消
+          } else {
+            navigate(`/update/${anime.id}`)
+          }
+        }}
+      />
+
+      {/* 多选模式下，右上角显示勾选框 */}
+      {isEditing && (
+        <div
+          onClick={(e) => {
+            e.stopPropagation()
+            toggleSelect(anime.id)
+          }}
+          className={`absolute top-2 right-2 z-20 w-6 h-6 rounded-full border-2 flex items-center justify-center cursor-pointer transition-all
+            ${selectedIds.includes(anime.id)
+              ? 'bg-indigo-600 border-indigo-600 text-white'
+              : 'bg-white/80 border-slate-300 hover:border-indigo-400'}`}
+        >
+          {selectedIds.includes(anime.id) && <Check className="w-4 h-4" />}
+        </div>
+      )}
+    </div>
+  ))}
+</>
+            
         </div>
 
         {keyword.trim() !== '' && displayList.length === 0 && (
