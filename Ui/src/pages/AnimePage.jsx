@@ -117,6 +117,7 @@ const toggleSelect = (id) => {
 
     setSearchParams(nextParams)
   }
+  
 
     // 防抖搜索
   useEffect(() => {
@@ -128,6 +129,26 @@ const toggleSelect = (id) => {
     return () => clearTimeout(timer)
   }, [inputValue])
 
+const handleBatchDelete = async () => {
+  if (selectedIds.length === 0) return
+
+  if (!window.confirm(`确定要删除选中的 ${selectedIds.length} 部动漫吗？删除后无法恢复。`)) {
+    return
+  }
+
+  // 确认后才继续调接口
+  const res = await deleteAnimeBatch(selectedIds)
+  .then((res) => {
+    console.log("删除：",res.success);
+    if(res.success){
+        toast.info("删除成功")
+    }
+    if(!res.success){
+        toast.error("删除失败")
+    }
+  });
+  
+}
 
     // 计算要显示的页码（包含省略号）
     const getPageNumbers = () => {
@@ -150,6 +171,7 @@ const toggleSelect = (id) => {
         };
         const displayList = keyword.trim() !== '' ? searchResult : list
   
+
   return (
     
     <div >
@@ -193,18 +215,29 @@ const toggleSelect = (id) => {
                 )}
                 {sortOrder === 'DESC' ? '倒序' : '正序'}
                 </button>
-                {/* 编辑/保存按钮 */}
-                          {!isEditing ? (
-                            <Button onClick={() => setIsEditing(true)} className="gap-2">
-                              <Edit2 className="w-4 h-4" /> 编辑
-                            </Button>
-                          ) : (
-                            <div className="flex gap-2">
-                              <Button variant="outline" onClick={() => setIsEditing(false)} className="gap-2">
-                                <X className="w-4 h-4" /> 取消
-                              </Button>
-                            </div>
-                          )}
+                <div className='ml-[60%]'>
+                    {/* 编辑/保存按钮 */}
+                    {!isEditing ? (
+                    <Button onClick={() => setIsEditing(true)} className="gap-2">
+                    <Edit2 className="w-4 h-4" /> 编辑
+                    </Button>
+                    ) : (
+                    <div className="flex gap-2">
+                    <Button variant="outline" 
+                            className="border-red-500 text-red-500 hover:bg-red-50 hover:text-red-600" 
+                            onClick={() => {setSelectedIds([]);
+                                handleBatchDelete(selectedIds)
+                            }}>
+                    <X className="w-4 h-4" /> 删除
+                    </Button>
+
+                    <Button variant="outline" onClick={() => {setIsEditing(false);setSelectedIds([])}} className="gap-2">
+                    <X className="w-4 h-4" /> 取消
+                    </Button>
+                    
+                </div>
+                )}
+                </div>
         </div>
         <div className='grid grid-cols-5 gap-x-20 gap-y-10 p-6'>
         
