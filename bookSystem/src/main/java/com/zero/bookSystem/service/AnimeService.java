@@ -46,7 +46,6 @@ public class AnimeService {
 
     public int count(Integer userId) {
         int count=AnimeDao.count(userId);
-        System.out.println("用户："+userId+"获取动漫总数: "+count);
         return count;
     }
     public int countByName(String animeName,Integer userId) {
@@ -62,9 +61,6 @@ public class AnimeService {
         redisUtils.set(key,anime,1800+ ThreadLocalRandom.current().nextInt(60));
         return anime;
     }
-        System.out.println("缓存查询："+anime);
-        long time = redisUtils.getExpire(key);
-        System.out.println("anime存活时间："+time);
         return anime;
     }
     //
@@ -117,10 +113,6 @@ public class AnimeService {
     }
 
 
-    /**
-     * 批量删除
-     * @return null 表示成功；非 null 是错误原因
-     */
     @Transactional(rollbackFor = Exception.class)
     public List<String> deleteBatch(java.util.List<Integer> ids,Integer userId) {
         //先查出所有需要删除的磁盘文件路径（只查属于自己的）
@@ -134,14 +126,13 @@ public class AnimeService {
                 imagePathsToDelete.add(path);
             }
         }
-        System.out.println("删磁盘路径："+imagePathsToDelete);
         //  删数据库
         int rows = AnimeDao.deleteAnimeBatch(ids, userId);
         if (rows <= 0) {
             return null;
         }
         for (int i =0; i < animesToDelete.size(); i++) {
-            String key = "id_"+animesToDelete.get(i).getId()+":userId_"+userId;
+            String key = redisKeys.getTowIdKey(animesToDelete.get(i).getId(),userId);
             redisUtils.del(key);
         }
 
@@ -154,7 +145,6 @@ public class AnimeService {
     public void deleteDisk(List<String> imagePathsToDelete) {
         for (int i = 0; i < imagePathsToDelete.size(); i++) {
             try{
-                System.out.println("准备删磁盘："+imagePathsToDelete.get(i));
                 fileStorageService.deleteFile(imagePathsToDelete.get(i));
             }catch (Exception e){
                 System.out.println("磁盘删除失败："+e);

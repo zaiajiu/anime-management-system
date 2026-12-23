@@ -34,7 +34,6 @@ public class LocalFileStorageServiceImpl implements FileStorageService {
         Files.createDirectories(dir);
 
         // 4. 写入磁盘
-        System.out.println("写入磁盘"+dir.toString());
         Path target = dir.resolve(filename);
         file.transferTo(target.toFile());
 
@@ -43,7 +42,6 @@ public class LocalFileStorageServiceImpl implements FileStorageService {
     }
     @Override
     public void deleteFile(String filePath) throws IOException {
-        System.out.println("删除磁盘："+filePath);
         if (filePath == null || !filePath.startsWith("/uploads/")) {
             return;
         }
@@ -51,7 +49,7 @@ public class LocalFileStorageServiceImpl implements FileStorageService {
             String relativePath = filePath.substring("/uploads/".length());
             Path target = Paths.get(uploadDir).toAbsolutePath().normalize().resolve(relativePath);
             Files.deleteIfExists(target);
-            System.out.println("本地文件删除成功："+target);
+
 
         } catch (IOException e) {
             System.out.println("本地文件删除失败："+filePath + e);

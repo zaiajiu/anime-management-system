@@ -142,6 +142,8 @@ const handleBatchDelete = async () => {
     console.log("删除：",res.success);
     if(res.success){
         toast.info("删除成功")
+        setIsEditing(false)
+        navigate(0)
     }
     if(!res.success){
         toast.error("删除失败")

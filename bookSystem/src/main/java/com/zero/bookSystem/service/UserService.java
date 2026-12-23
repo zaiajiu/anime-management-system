@@ -55,11 +55,9 @@ public class UserService {
             return "用户名或密码不能为空";
         }
         String dbPassword = UserDao.login(username);
-        System.out.println("USerService61: "+dbPassword);
 
         // 数据库比对
         boolean err =passwordEncoder.matches(password,dbPassword);
-        System.out.println("登录检测"+err);
         if (err){
             return null;
         }

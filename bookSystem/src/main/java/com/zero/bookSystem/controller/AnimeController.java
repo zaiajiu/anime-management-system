@@ -38,9 +38,6 @@ public class AnimeController {
         return Result.ok(token);
     }
 
-    // ============================================================
-    // 列表 + 关键词搜索
-    // ============================================================
     @GetMapping("/list")
     public Result<List<Animes>> list(HttpServletRequest request,
                                      @RequestParam(defaultValue = "1") int page,
@@ -51,11 +48,7 @@ public class AnimeController {
         int offset=(page-1)*size;
 
         List<Animes> data = animeService.listAll(userId,offset,size,sortField,sortOrder);
-        System.out.println("查看第"+page+"页");
-        System.out.println("返回动漫数量："+data.size());
-//        System.out.println("查询字段："+sortField);
-//        System.out.println("查询顺序："+sortOrder);
-//        System.out.println("查询动漫："+data);
+        System.out.println("*AnimeController:用户："+userId+" 成功获取个人动漫第"+page+"页列表（数量）："+data.size());
         return Result.ok(data);
     }
 
@@ -66,11 +59,11 @@ public class AnimeController {
         Integer userId = (Integer) request.getSession().getAttribute("userId");
 
         Animes anime = animeService.getById(id,userId);
-        System.out.println("userId:"+userId+"id:"+id+"id:"+anime.getId()+"动漫："+anime);
         if (anime == null) {
             logger.warn("动漫不存在：id={}", id);
             return Result.fail("动漫不存在");
         }
+        System.out.println("*AnimeController:用户："+userId+" 成功获取id为："+id+" 的个人动漫");
         return Result.ok(anime);
     }
 
@@ -87,19 +80,22 @@ public class AnimeController {
         if (animeList == null) {
             return Result.fail("动漫不存在");
         }
-        logger.info("按名字获取动漫的数量："+animeList.size());
+        System.out.println("*AnimeController:用户："+userId+" 成功获取名为："+animeName+" 的个人动漫");
         return Result.ok(animeList);
     }
 
     @GetMapping("/count")
     public Result<Integer> count(HttpServletRequest request) {
         Integer userId = (Integer) request.getSession().getAttribute("userId");
-        return Result.ok(animeService.count(userId));
+        int animeCount = animeService.count(userId);
+        System.out.println("*AnimeController:用户："+userId+" 成功获取个人动漫数量："+animeCount);
+        return Result.ok(animeCount);
     }
     @GetMapping("/name/count")
     public Result<Integer> countByName(@RequestParam String animeName, HttpServletRequest request) {
         Integer userId = (Integer) request.getSession().getAttribute("userId");
         int total = animeService.countByName(animeName, userId);
+        System.out.println("*AnimeController:用户："+userId+" 成功获取名为："+animeName+" 的个人动漫的数量："+total);
         return Result.ok(total);
     }
 
@@ -157,8 +153,8 @@ public class AnimeController {
             anime.setRating(rating);
             anime.setStudios(studios);
             anime.setOriginalSource(originalSource);
-            System.out.println("控制层新增动漫："+anime);
             String err = animeService.add(anime);
+            System.out.println("*AnimeController:用户："+userId+" 新增名为："+animeName+" 个人动漫，结果(null为成功)："+err);
             return err == null ? Result.ok(anime) : Result.fail(err);
         } catch (IOException e) {
             e.printStackTrace();
@@ -213,14 +209,15 @@ public class AnimeController {
                 // ★ 保留原图：把原路径回填，否则 DAO 会写成 null
                 anime.setImagePath(old.getImagePath());
             }
-            System.out.println("AnimeController："+anime);
+
             String err = animeService.update(anime,userId);
-            System.out.println("AnimeController_："+err);
+            System.out.println("*AnimeController:用户："+userId+" 修改名为："+animeName+" 个人动漫，结果(null为成功)："+err);
             if (err != null) {
                 return Result.fail(err);
             }
             else {
                 anime = animeService.getById(id,userId);
+
                 return Result.ok(anime);
             }
 
@@ -248,6 +245,7 @@ public class AnimeController {
             return Result.fail("没有选择要删除的动漫");
         }
         List<String> imagePath = animeService.deleteBatch(ids, userId);
+        System.out.println("*AnimeController:用户："+userId+" 删除："+ids.size()+" 个个人动漫，结果(与前者相等为成功)："+imagePath.size());
         if (imagePath == null) return Result.fail("动漫删除失败");
         animeService.deleteDisk(imagePath);
         return Result.ok();

@@ -109,7 +109,9 @@ export default function AddAnimePage() {
             navigate('/monitor')
         } else {
           toast.error("添加失败")
+          setSubmitting(false)
             throw new Error(res.message || '提交失败')
+            
         }
         } catch (err) {
         setError(err.message)

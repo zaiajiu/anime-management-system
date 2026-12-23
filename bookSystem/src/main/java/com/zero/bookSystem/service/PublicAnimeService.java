@@ -25,12 +25,10 @@ public class PublicAnimeService {
         if(listAllRedis==null){
             listAllRedis = PublicAnimeDao.findPublicAnimeAll(offset,size,sortField,sortOrder);
             redisUtils.set(key,listAllRedis,60+ ThreadLocalRandom.current().nextInt(30));
-            System.out.println("数据库查询，数量："+listAllRedis.size());
             return listAllRedis;
         }
-        System.out.println("缓存查询，数量："+listAllRedis.size());
+        //获取存活时间
         Long time = redisUtils.getExpire(key);
-        System.out.println("animelist存活时间："+time);
         return listAllRedis;
     }
     public List<Animes> findPublicAnimeByName(String animeName,int offset,int size,String sortField,String sortOrder){
@@ -40,12 +38,8 @@ public class PublicAnimeService {
         if(listByNameRedis==null){
             listByNameRedis = PublicAnimeDao.findPublicAnimeByName(animeName,offset,size,sortField,sortOrder);
             redisUtils.set(key,listByNameRedis,60+ ThreadLocalRandom.current().nextInt(30));
-            System.out.println("数据库查询，数量："+listByNameRedis.size());
             return listByNameRedis;
         }
-        System.out.println("缓存查询，数量："+listByNameRedis.size());
-        Long time = redisUtils.getExpire(key);
-        System.out.println("animelist存活时间："+time);
         return listByNameRedis;
     }
     public Animes findAnimeById(int animeId){
@@ -54,20 +48,15 @@ public class PublicAnimeService {
         anime = redisUtils.get(key,new TypeReference<Animes>() {});
         if(anime==null){
             anime = PublicAnimeDao.findAnimesById(animeId);
-            System.out.println("数据库查询");
             redisUtils.set(key,anime,60+ ThreadLocalRandom.current().nextInt(30));
             return  anime;
         }
         else {
-            System.out.println("缓存查询");
-            Long time = redisUtils.getExpire(key);
-            System.out.println("animelist存活时间："+time);
             return  anime;
         }
     }
     public int count() {
         int count=PublicAnimeDao.count();
-        System.out.println("获取公共动漫总数: "+count);
         return count;
     }
     public int countByName(String animeName) {

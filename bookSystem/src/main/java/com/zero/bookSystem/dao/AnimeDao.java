@@ -41,7 +41,6 @@ import org.slf4j.LoggerFactory;
                 int rows = pstmt.executeUpdate();
                 return rows > 0;
             } catch (SQLException e) {
-                System.out.println("动漫添加失败！"+e.getMessage());
                 e.printStackTrace();
                 return false;
             }
@@ -89,7 +88,6 @@ import org.slf4j.LoggerFactory;
         //order代表排序是顺序还是倒序
         public  static List<Animes> findAnimeAll(Integer userId,int offset,int size, String sortField, String sortOrder)
         {
-            System.out.println("进入查讯所有");
             List<Animes> AnimesListAll=new ArrayList<Animes>();
             // ★ 1. 白名单校验：把前端传的字段映射到数据库真实字段
             String dbColumn = "id"; // 默认

@@ -51,7 +51,6 @@ public class AdminService {
         }
 
         int rows = AdminDao.deleteAnimeBatch(ids);
-        System.out.println(rows);
         if (rows <= 0) {
             return "数据库删除失败";
         }

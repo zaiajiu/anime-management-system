@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collections;
 import java.util.List;
 
 @RestController
@@ -23,8 +24,9 @@ public class PublicAnimeController {
                                      @RequestParam(defaultValue = "DESC") String sortOrder) {
         int offset=(page-1)*size;
         List<Animes> data = publicAnimeService.findPublicAnimeAll(offset,size,sortField,sortOrder);
-        System.out.println("查看第"+page+"页");
-        System.out.println("返回动漫数量："+data.size());
+        if (!data.isEmpty()){
+            System.out.println("*PublicAnimeController:成功获取第"+page+"页公共动漫列表");
+        }
         return Result.ok(data);
     }
     @GetMapping("/ByName")
@@ -37,8 +39,9 @@ public class PublicAnimeController {
         int offset=(page-1)*size;
 
         List<Animes> data =publicAnimeService.findPublicAnimeByName(animeName,offset,size,sortField,sortOrder);
-        System.out.println("查看第"+page+"页");
-        System.out.println("返回动漫数量："+data.size());
+        if (!data.isEmpty()){
+            System.out.println("*PublicAnimeController:成功获取公共动漫:"+animeName+" 的搜索结果");
+        }
         return Result.ok(data);
     }
     @GetMapping("/{id:[0-9]+}")
@@ -47,17 +50,19 @@ public class PublicAnimeController {
         if (anime == null) {
             return Result.fail("动漫不存在");
         }
-        System.out.println("id动漫："+anime);
+        System.out.println("*PublicAnimeController:成功获取id为："+id+" 的公共动漫");
         return Result.ok(anime);
     }
     @GetMapping("/count")
     public Result<Integer> count(HttpServletRequest request) {
-        return Result.ok(publicAnimeService.count());
+        int publicCount = publicAnimeService.count();
+        System.out.println("*PublicAnimeController:成功获取公共动漫数量："+publicCount);
+        return Result.ok(publicCount);
     }
     @GetMapping("/name/count")
     public Result<Integer> countByName(@RequestParam String animeName, HttpServletRequest request) {
         int total = publicAnimeService.countByName(animeName);
-        System.out.println("name:"+total);
+        System.out.println("*PublicAnimeController:成功获取名为："+animeName+" 公共动漫数量："+total);
         return Result.ok(total);
     }
 }
