@@ -92,7 +92,11 @@ public class AnimeService {
             String pinyin = PinyinUtils.getFirstLetters(anime.getAnimeName());
             anime.setPinyinName(pinyin);
         }
-        return AnimeDao.add(anime) ? null : "新增失败，请稍后重试";
+        if (!AnimeDao.add(anime)){
+            return "新增失败，请稍后重试";
+        }
+        redisUtils.delByPattern("anime:list*");
+        return null;
 
     }
 
@@ -135,6 +139,7 @@ public class AnimeService {
             String key = redisKeys.getTowIdKey(animesToDelete.get(i).getId(),userId);
             redisUtils.del(key);
         }
+        redisUtils.delByPattern("anime:list*");
 
         if (ids == null || ids.isEmpty()) {
             return null;

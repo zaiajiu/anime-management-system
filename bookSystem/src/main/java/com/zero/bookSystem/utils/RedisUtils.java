@@ -3,9 +3,13 @@ package com.zero.bookSystem.utils;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.Cursor;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.core.ScanOptions;
 import org.springframework.stereotype.Component;
 
+import java.util.HashSet;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 @Component
@@ -88,5 +92,14 @@ public class RedisUtils {
             e.printStackTrace();
             return false;
         }
+    }
+
+    public void delByPattern(String pattern) {
+        Set<String> keys = new HashSet<>();
+        ScanOptions opt = ScanOptions.scanOptions().match(pattern).count(100).build();
+        try (Cursor<String> cur = redisTemplate.scan(opt)) {
+            while (cur.hasNext()) keys.add(cur.next());
+        }
+        if (!keys.isEmpty()) redisTemplate.delete(keys);
     }
 }
