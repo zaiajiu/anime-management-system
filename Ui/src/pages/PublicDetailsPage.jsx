@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-
+import { Bookmark } from 'lucide-react'
 import { ArrowLeft, Loader2, ImageOff, Edit2, Save, X } from 'lucide-react'
 import { fetchPublicAnimeById } from '@/api/publicAnime'
 
@@ -15,7 +15,7 @@ export default function AnimeDetailPage() {
   const [error, setError] = useState('')
 
   const [imgError, setImgError] = useState(false)
-
+  const [isFavorite,setIsFavorite] = useState(false)
 
   // 获取详情数据
   useEffect(() => {
@@ -77,6 +77,15 @@ export default function AnimeDetailPage() {
           <ArrowLeft className="w-5 h-5" />
         </Button>
         <span className="text-sm text-slate-500">返回列表</span>
+        <>
+        {!isFavorite ? (
+          <Bookmark className="w-5 h-5 text-slate-400 ml-[80%]" onClick={() => setIsFavorite(true)}/>
+        ):(
+          <Bookmark className="w-5 h-5 text-amber-500 fill-amber-500 ml-[80%]" onClick={() => setIsFavorite(false)}/>
+          )}
+        </>
+        
+        
       </div>
 
       {error && (
