@@ -48,8 +48,22 @@ export default function AnimeDetailPage() {
     if (path.indexOf('http') === 0) return path
     return `http://localhost:8080${path}`
   }
-
-
+const handleFavorite = async (id) => {
+  const res = await fetchFavorite(id)
+    .then((res) =>{
+      if(res.success){
+        if(res.data){
+          setIsFavorite(true)
+        }
+        else{
+          setIsFavorite(false)
+        }
+        console.log("收藏状态修改成功")
+      }else{
+        console.log("收藏状态修改失败")
+      }
+    })
+}
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center text-slate-400">
@@ -79,9 +93,9 @@ export default function AnimeDetailPage() {
         <span className="text-sm text-slate-500">返回列表</span>
         <>
         {!isFavorite ? (
-          <Bookmark className="w-5 h-5 text-slate-400 ml-[80%]" onClick={() => setIsFavorite(true)}/>
+          <Bookmark className="w-5 h-5 text-slate-400 ml-[80%]" onClick={() => handleFavorite}/>
         ):(
-          <Bookmark className="w-5 h-5 text-amber-500 fill-amber-500 ml-[80%]" onClick={() => setIsFavorite(false)}/>
+          <Bookmark className="w-5 h-5 text-amber-500 fill-amber-500 ml-[80%]" onClick={() => handleFavorite}/>
           )}
         </>
         
