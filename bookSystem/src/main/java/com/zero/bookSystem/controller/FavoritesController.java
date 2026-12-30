@@ -19,10 +19,24 @@ public class FavoritesController {
     public Result<String> select(HttpServletRequest request,
                                  @PathVariable Integer id) {
         Integer userId = (Integer) request.getSession().getAttribute("userId");
-        if(favoritesService.select(id.toString(),userId.toString())){
+        if(!favoritesService.select(id.toString(),userId.toString())){
             return Result.fail("修改失败");
         }
         return Result.ok("修改成功");
 
+    }
+    public Result<String> delete(HttpServletRequest request,Integer id) {
+        Integer userId = (Integer) request.getSession().getAttribute("userId");
+        if(!favoritesService.delete(id.toString(),userId.toString())){
+            return Result.fail("删除失败");
+        }
+        return Result.ok("删除成功");
+    }
+    public Result<String> insert(HttpServletRequest request,Integer id) {
+        Integer userId = (Integer) request.getSession().getAttribute("userId");
+        if(!favoritesService.insert(id.toString(),userId.toString())){
+            return Result.fail("收藏失败");
+        }
+        return Result.ok("收藏成功");
     }
 }
