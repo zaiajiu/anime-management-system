@@ -71,21 +71,7 @@ export function fetchPublicAnimeByName(animeName,page,sortField,sortOrder) {
     
 }
 
-export function fetchFavorite(id){
-  var url = BASE_URL + '/favorite'
-  return fetch(url,{method:'POST',credentials: 'include'})
-  .then(checkResponseStatus)
-  .then(function (response) { return response.json(); })
-    .then(function (json) {
-      json = checkLoginStatus(json);
-      
-      return json;
-    })
-    .catch(function (error) {
-      console.log('Public', '收藏状态修改失败', error);
-      throw error;
-    });
-}
+
 
 export function fetchPublicAnimeCount() {
   var url = BASE_URL + '/count';
