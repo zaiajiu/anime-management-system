@@ -58,3 +58,17 @@ export function fetchDelete(id){
       throw error;
     });
 }
+export function fetchInsert(id){
+  var url = BASE_URL + '/insert'
+  .then(checkResponseStatus)
+  .then(function (response) { return response.json(); })
+    .then(function (json) {
+      json = checkLoginStatus(json);
+      
+      return json;
+    })
+    .catch(function (error) {
+      console.log('Public', '收藏状态加入失败', error);
+      throw error;
+    });
+}
