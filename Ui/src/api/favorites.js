@@ -1,4 +1,4 @@
-const BASE_URL = 'http://localhost:8080/api//favorite';
+const BASE_URL = 'http://localhost:8080/api/favorites';
 import { clearAuth } from '@/utils/auth'; 
 
 function checkResponseStatus(response) {

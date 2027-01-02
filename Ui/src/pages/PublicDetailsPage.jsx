@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Bookmark } from 'lucide-react'
 import { ArrowLeft, Loader2, ImageOff, Edit2, Save, X } from 'lucide-react'
 import { fetchPublicAnimeById } from '@/api/publicAnime'
-
+import { fetchSelect,fetchDelete,fetchInsert } from '@/api/favorites'
 export default function AnimeDetailPage() {
   const navigate = useNavigate()
   const { id } = useParams()
@@ -17,6 +17,17 @@ export default function AnimeDetailPage() {
   const [imgError, setImgError] = useState(false)
   const [isFavorite,setIsFavorite] = useState(false)
 
+  useEffect(()=>{
+    fetchSelect(id)
+    .then((res)=>{
+      if (res.success) {
+          setIsFavorite(true)
+        } else {
+          throw new Error(res.message || '获取收藏状态失败')
+        }
+    })
+  },[isFavorite])
+  
   // 获取详情数据
   useEffect(() => {
     let alive = true
@@ -25,7 +36,6 @@ export default function AnimeDetailPage() {
       .then((res) => {
         if (!alive) return
         if (res.success) {
-          console.log("allData:",res.data)
           const rawData = Array.isArray(res.data) ? res.data[0] : res.data
           setData(rawData)
         } else {
@@ -49,7 +59,26 @@ export default function AnimeDetailPage() {
     return `http://localhost:8080${path}`
   }
 const handleFavorite = async (id) => {
-  const res = await fetchFavorite(id)
+  if(isFavorite){
+    
+    const res = await fetchDelete(id)
+    .then((res) =>{
+      if(res.success){
+        
+        if(res.data){
+          setIsFavorite(false)
+        }
+        else{
+          setIsFavorite(true)
+        }
+        console.log("收藏删除成功")
+      }else{
+        console.log("收藏删除失败")
+      }
+    })
+  }
+  else{
+    const res = await fetchInsert(id)
     .then((res) =>{
       if(res.success){
         if(res.data){
@@ -58,11 +87,14 @@ const handleFavorite = async (id) => {
         else{
           setIsFavorite(false)
         }
-        console.log("收藏状态修改成功")
+        console.log("收藏添加成功")
       }else{
-        console.log("收藏状态修改失败")
+        console.log("收藏添加失败")
       }
     })
+  }
+
+  
 }
   if (loading) {
     return (
